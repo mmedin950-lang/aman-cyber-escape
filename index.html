@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMAN Cyber City: Nouakchott — Cyber Escape Challenge</title>
+<meta name="description" content="Serious game de cybersécurité · Nuit de l'Info 2026 · Défi Cyber Escape Challenge (SupNum)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@400;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== AMAN Cyber Escape — all styles scoped under #aman-escape so it can live inside any host app ===== */
+#aman-escape{
+  --bg:#040b1c; --bg2:#071530; --panel:rgba(9,28,62,.82); --line:#1d7bff; --line-soft:rgba(56,140,255,.35);
+  --cyan:#33d6ff; --cyan2:#0ea5e9; --text:#e7f1ff; --muted:#8fa8cc; --red:#ff3b5c; --gold:#fbbf24; --green:#22c55e;
+  --glow:0 0 0 1px var(--line-soft), 0 0 18px rgba(29,123,255,.35), inset 0 0 22px rgba(29,123,255,.12);
+  font-family:Inter,Cairo,system-ui,sans-serif; color:var(--text); background:radial-gradient(ellipse at top,#0b2150 0%,var(--bg) 60%);
+  min-height:100vh; position:relative; overflow-x:hidden; box-sizing:border-box;
+}
+#aman-escape *,#aman-escape *::before,#aman-escape *::after{box-sizing:border-box}
+#aman-escape::before{content:"";position:fixed;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(51,214,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(51,214,255,.05) 1px,transparent 1px);
+  background-size:40px 40px;mask-image:linear-gradient(to bottom,#000 0%,transparent 80%)}
+#aman-escape h1,#aman-escape h2,#aman-escape h3,#aman-escape .orb{font-family:Orbitron,Cairo,Inter,sans-serif;letter-spacing:.02em;margin:0}
+#aman-escape button{font:inherit;cursor:pointer}
+#aman-escape .ae-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;padding:12px 20px;
+  background:rgba(4,11,28,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line-soft)}
+#aman-escape .logo{display:flex;align-items:center;gap:10px;cursor:pointer}
+#aman-escape .logo b{font-family:Orbitron,Inter,sans-serif;font-size:18px;line-height:1}
+#aman-escape .logo small{display:block;font-size:10px;color:var(--muted)}
+#aman-escape nav{display:flex;gap:6px;margin-inline-start:auto;flex-wrap:wrap}
+#aman-escape nav button{background:transparent;border:1px solid transparent;color:var(--muted);padding:7px 14px;border-radius:10px;font-size:14px}
+#aman-escape nav button.on{color:var(--text);border-color:var(--line);box-shadow:var(--glow);background:rgba(29,123,255,.15)}
+#aman-escape .lang{display:flex;border:1px solid var(--line-soft);border-radius:999px;overflow:hidden}
+#aman-escape .lang button{background:none;border:0;color:var(--muted);padding:6px 10px;font-size:12px;font-weight:700}
+#aman-escape .lang button.on{background:var(--cyan2);color:#001}
+#aman-escape main{max-width:1100px;margin:0 auto;padding:24px 18px 60px;position:relative}
+#aman-escape .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--glow);padding:22px}
+#aman-escape .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--cyan);color:#fff;
+  background:linear-gradient(180deg,#1aa3ff,#0a5bd6);padding:12px 26px;border-radius:12px;font-weight:700;
+  box-shadow:0 0 16px rgba(51,214,255,.45);transition:transform .15s,box-shadow .15s}
+#aman-escape .btn:hover{transform:translateY(-1px);box-shadow:0 0 26px rgba(51,214,255,.7)}
+#aman-escape .btn.ghost{background:rgba(9,28,62,.6);box-shadow:none;border-color:var(--line-soft)}
+#aman-escape .btn.big{font-size:22px;padding:16px 56px;font-family:Orbitron,Cairo,sans-serif}
+#aman-escape .btn.red{background:linear-gradient(180deg,#ff4d6d,#b8102e);border-color:#ff8a9d;box-shadow:0 0 16px rgba(255,59,92,.45)}
+#aman-escape .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+#aman-escape .grid2{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:stretch}
+#aman-escape .muted{color:var(--muted)}
+#aman-escape .title-xl{font-size:clamp(30px,5vw,52px);font-weight:800;color:var(--cyan);text-shadow:0 0 18px rgba(51,214,255,.6);font-style:italic;line-height:1.05}
+#aman-escape .hero{position:relative;border-radius:16px;overflow:hidden;min-height:360px;border:1px solid var(--line);box-shadow:var(--glow)}
+#aman-escape .hero svg{position:absolute;inset:0;width:100%;height:100%}
+#aman-escape .hero .over{position:relative;padding:28px;z-index:1;max-width:520px}
+#aman-escape input[type=text],#aman-escape input[type=email]{width:100%;background:rgba(2,10,26,.8);border:1px solid var(--line-soft);
+  color:var(--text);padding:12px 14px;border-radius:10px;font-size:15px;outline:none}
+#aman-escape input:focus{border-color:var(--cyan);box-shadow:0 0 10px rgba(51,214,255,.4)}
+#aman-escape .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+#aman-escape .tile{text-align:center;padding:16px 10px;cursor:pointer;transition:transform .15s}
+#aman-escape .tile:hover{transform:translateY(-3px)}
+#aman-escape .tile .ic{font-size:26px;display:block;margin-bottom:6px;filter:drop-shadow(0 0 6px var(--cyan))}
+#aman-escape .tile b{display:block}
+#aman-escape .tile small{color:var(--muted)}
+#aman-escape .map{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;border:1px solid var(--line-soft)}
+#aman-escape .map svg{width:100%;height:100%;display:block}
+#aman-escape .node{cursor:pointer}
+#aman-escape .node circle.pulse{animation:aepulse 1.6s infinite;pointer-events:none}
+@keyframes aepulse{0%{r:16;opacity:.9}100%{r:42;opacity:0}}
+#aman-escape .ring{width:140px;height:140px;margin:10px auto}
+#aman-escape .alert{border:1px solid var(--red);background:rgba(255,59,92,.1);border-radius:12px;padding:12px;color:#ffd5dc;font-size:14px}
+#aman-escape .crumbs{font-size:13px;color:var(--muted);margin-bottom:10px}
+#aman-escape .steps{display:flex;gap:6px;margin:4px 0 18px;flex-wrap:wrap}
+#aman-escape .steps span{flex:1;min-width:110px;text-align:center;font-size:12px;padding:8px;border-radius:999px;border:1px solid var(--line-soft);color:var(--muted)}
+#aman-escape .steps span.done{border-color:var(--green);color:var(--green)}
+#aman-escape .steps span.cur{border-color:var(--cyan);color:#fff;background:rgba(51,214,255,.15);box-shadow:0 0 10px rgba(51,214,255,.4)}
+#aman-escape .hud{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap}
+#aman-escape .timer{font-family:Orbitron,Inter,sans-serif;font-size:24px;color:var(--cyan);display:flex;align-items:center;gap:8px}
+#aman-escape .timer.low{color:var(--red);animation:aeblink 1s infinite}
+@keyframes aeblink{50%{opacity:.4}}
+#aman-escape .bar{height:10px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden;min-width:180px}
+#aman-escape .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--cyan));transition:width .4s}
+#aman-escape .bar.warn i{background:linear-gradient(90deg,var(--red),var(--gold))}
+#aman-escape .opts{display:grid;gap:10px}
+#aman-escape .opt{display:flex;align-items:center;gap:12px;text-align:start;width:100%;background:rgba(2,10,26,.7);border:1px solid var(--line-soft);
+  color:var(--text);padding:12px 14px;border-radius:12px;transition:.15s}
+#aman-escape .opt:hover{border-color:var(--cyan)}
+#aman-escape .opt.sel{border-color:var(--cyan);background:rgba(51,214,255,.14);box-shadow:0 0 12px rgba(51,214,255,.35)}
+#aman-escape .opt .dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--muted);flex:none}
+#aman-escape .opt.sel .dot{border-color:var(--cyan);background:var(--cyan)}
+#aman-escape .mail{display:block}
+#aman-escape .mail .from{font-family:ui-monospace,monospace;font-size:12px;color:var(--muted)}
+#aman-escape .mail .subj{font-weight:700;margin:2px 0}
+#aman-escape .mail .body{font-size:13px;color:#c7d7f0}
+#aman-escape .mail .lnk{font-family:ui-monospace,monospace;font-size:12px;color:var(--cyan);word-break:break-all}
+#aman-escape pre.log{background:#020814;border:1px solid var(--line-soft);border-radius:12px;padding:14px;font-size:12px;line-height:1.6;
+  color:#9fe8b8;overflow:auto;max-height:300px;margin:0;white-space:pre}
+#aman-escape pre.log .bad{color:#ffb3c0}
+#aman-escape .cipher{font-family:ui-monospace,monospace;font-size:clamp(14px,2.4vw,20px);background:#020814;border:1px dashed var(--cyan);
+  padding:16px;border-radius:12px;word-break:break-all;color:var(--gold);text-align:center}
+#aman-escape .tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+#aman-escape .feedback{margin-top:12px;padding:10px 14px;border-radius:10px;font-size:14px;display:none}
+#aman-escape .feedback.ko{display:block;background:rgba(255,59,92,.12);border:1px solid var(--red);color:#ffd5dc}
+#aman-escape .feedback.hint{display:block;background:rgba(251,191,36,.1);border:1px solid var(--gold);color:#fde7a8}
+#aman-escape .result{text-align:center;padding:36px 22px;position:relative;overflow:hidden}
+#aman-escape .result.fail{border-color:var(--red);box-shadow:0 0 0 1px rgba(255,59,92,.4),0 0 30px rgba(255,59,92,.35),inset 0 0 40px rgba(255,59,92,.15)}
+#aman-escape .result .big-ic{font-size:76px;display:block;margin-bottom:6px}
+#aman-escape .result.win .big-ic{filter:drop-shadow(0 0 20px var(--gold));animation:aefloat 2.5s ease-in-out infinite}
+@keyframes aefloat{50%{transform:translateY(-8px)}}
+#aman-escape .result h2{font-size:clamp(26px,4vw,40px)}
+#aman-escape .result.win h2{color:var(--green);text-shadow:0 0 16px rgba(34,197,94,.6)}
+#aman-escape .result.fail h2{color:var(--red);text-shadow:0 0 16px rgba(255,59,92,.6)}
+#aman-escape .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px auto;max-width:640px}
+#aman-escape .stat{padding:14px;border-radius:12px;border:1px solid var(--line-soft);background:rgba(2,10,26,.6)}
+#aman-escape .stat small{display:block;color:var(--muted)}
+#aman-escape .stat b{font-size:20px}
+#aman-escape .explain{text-align:start;max-width:680px;margin:18px auto 0;font-size:14px;line-height:1.6}
+#aman-escape .explain li{margin-bottom:6px}
+#aman-escape table{width:100%;border-collapse:collapse}
+#aman-escape th,#aman-escape td{padding:11px 10px;text-align:start;border-bottom:1px solid rgba(56,140,255,.18)}
+#aman-escape th{color:var(--muted);font-weight:600;font-size:13px}
+#aman-escape tr.me td{background:linear-gradient(90deg,rgba(251,191,36,.35),rgba(251,191,36,.08));color:#fff;font-weight:700}
+#aman-escape td.rk{font-family:Orbitron,Inter,sans-serif;color:var(--gold);width:40px}
+#aman-escape .reward{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid var(--line-soft);border-radius:10px;margin-top:8px}
+#aman-escape .hacker{font-size:64px;text-align:center;filter:drop-shadow(0 0 16px var(--red))}
+#aman-escape .shake{animation:aeshake .4s}
+@keyframes aeshake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+#aman-escape .fade{animation:aefade .35s ease-out}
+@keyframes aefade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#aman-escape .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#aman-escape .ctx{font-size:12px;color:var(--muted);border:1px solid var(--line-soft);border-radius:999px;padding:4px 10px;display:inline-block;margin-bottom:12px}
+@media (max-width:760px){
+  #aman-escape .grid2{grid-template-columns:1fr}
+  #aman-escape .tiles{grid-template-columns:repeat(2,1fr)}
+  #aman-escape .stats{grid-template-columns:1fr}
+  #aman-escape nav button{padding:6px 8px;font-size:12px}
+  #aman-escape .logo small{display:none}
+}
+@media (prefers-reduced-motion:reduce){#aman-escape *{animation:none!important;transition:none!important}}
+
+/* ---- v2 additions: levels, inventory, charts, process table ---- */
+#aman-escape .levels{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0 0 16px}
+#aman-escape .lv{border:1px solid var(--line-soft);border-radius:12px;padding:8px 6px;text-align:center;font-size:12px;color:var(--muted);background:rgba(2,10,26,.5)}
+#aman-escape .lv b{display:block;font-size:18px}
+#aman-escape .lv.done{border-color:var(--green);color:var(--green)}
+#aman-escape .lv.cur{border-color:var(--red);color:#fff;background:rgba(255,59,92,.12);box-shadow:0 0 12px rgba(255,59,92,.35)}
+#aman-escape .lv.lock{opacity:.45}
+#aman-escape .inv{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
+#aman-escape .frag{font-family:ui-monospace,monospace;font-weight:700;min-width:46px;text-align:center;padding:6px 10px;border-radius:8px;
+  border:1px dashed var(--line-soft);color:var(--muted)}
+#aman-escape .frag.got{border:1px solid var(--gold);color:var(--gold);background:rgba(251,191,36,.1);box-shadow:0 0 10px rgba(251,191,36,.3)}
+#aman-escape .stars{color:var(--gold);letter-spacing:2px}
+#aman-escape .chart{display:flex;align-items:flex-end;gap:6px;height:150px;padding:10px;background:#020814;border:1px solid var(--line-soft);border-radius:12px}
+#aman-escape .chart div{flex:1;background:linear-gradient(0deg,#0ea5e9,#33d6ff);border-radius:4px 4px 0 0;position:relative;min-height:3px}
+#aman-escape .chart div.spike{background:linear-gradient(0deg,#b8102e,#ff3b5c);box-shadow:0 0 12px rgba(255,59,92,.6)}
+#aman-escape .chart div span{position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--muted);white-space:nowrap}
+#aman-escape .mono{font-family:ui-monospace,monospace;font-size:13px}
+#aman-escape table.data td,#aman-escape table.data th{padding:7px 8px;font-size:13px}
+#aman-escape .ransom{border:1px solid var(--red);background:repeating-linear-gradient(45deg,rgba(255,59,92,.08) 0 12px,rgba(0,0,0,0) 12px 24px);
+  border-radius:12px;padding:14px;color:#ffd5dc;margin-bottom:14px;font-family:ui-monospace,monospace;font-size:13px}
+#aman-escape .gain{display:inline-block;margin:12px 0;padding:10px 18px;border:1px solid var(--gold);border-radius:12px;color:var(--gold);
+  font-family:ui-monospace,monospace;font-size:20px;box-shadow:0 0 18px rgba(251,191,36,.35)}
+#aman-escape .stepcount{font-size:12px;color:var(--muted);border:1px solid var(--line-soft);border-radius:999px;padding:3px 10px}
+@media (max-width:760px){#aman-escape .levels{grid-template-columns:repeat(5,1fr);gap:4px}#aman-escape .lv{font-size:10px;padding:6px 2px}}
+
+/* ---- v3: RTL + phases ---- */
+#aman-escape .mail .subj,#aman-escape .mail .body{display:block}
+#aman-escape .mail .from,#aman-escape .mail .lnk{display:block;text-align:start}
+#aman-escape[dir=rtl] .mail .from,#aman-escape[dir=rtl] .mail .lnk{text-align:end}
+#aman-escape .push{margin-inline-start:auto}
+#aman-escape .lead{font-size:18px;margin:12px 0 6px}
+#aman-escape .q{font-size:16px;line-height:1.6}
+#aman-escape .learn{border:1px solid var(--cyan);background:rgba(51,214,255,.08);border-radius:12px;padding:12px 14px;margin-bottom:14px;line-height:1.7}
+#aman-escape .codebox{background:#020814;border:1px solid var(--line-soft);border-radius:12px;padding:12px;margin-bottom:12px;color:#ffb3c0;overflow-x:auto;text-align:left}
+#aman-escape tr.badrow td{color:#ffb3c0}
+#aman-escape .ransom-sub{color:#ffd5dc;margin:-6px 0 12px}
+#aman-escape .opt.mini{padding:6px 10px;width:auto}
+#aman-escape .scroll{overflow-x:auto}
+#aman-escape .explain ul,#aman-escape ol{margin:0;padding-inline-start:20px;line-height:1.7}
+#aman-escape .explain li{margin-bottom:6px}
+#aman-escape .advice{max-width:560px;margin:18px auto;text-align:start}
+#aman-escape .brief{grid-template-columns:180px minmax(0,1fr) 240px;gap:20px}
+#aman-escape .hacker{display:flex;align-items:center;justify-content:center;border:1px solid var(--line-soft);border-radius:12px;background:radial-gradient(#3a0b18,#050b1c)}
+#aman-escape .hacker span{font-size:30px;margin-inline-start:-14px}
+#aman-escape .ach{opacity:.35}#aman-escape .ach.on{opacity:1}
+#aman-escape .frags{display:inline-flex;gap:8px;flex-wrap:wrap}
+#aman-escape pre.log{text-align:left}
+#aman-escape[dir=rtl] .title-xl{text-align:right}
+#aman-escape[lang=ar] .q,#aman-escape[lang=ar] p{line-height:1.8}
+@media (max-width:760px){#aman-escape .grid2,#aman-escape .brief{grid-template-columns:minmax(0,1fr)!important}#aman-escape .hacker{min-height:90px}}
+
+/* ---- v4: Nouakchott heritage ---- */
+#aman-escape{--sand:#e3b26b;--ochre:#c47a3a;--lime:#f3e6cc}
+/* Mauritanian geometric band (triangles & diamonds, as on Oualata doors and leatherwork) */
+#aman-escape .pattern,#aman-escape .ae-top::after{background-color:#3a2414;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='12' viewBox='0 0 40 12'%3E%3Cpath d='M0 12 L10 0 L20 12z' fill='%23e3b26b'/%3E%3Cpath d='M20 12 L30 0 L40 12z' fill='%23c47a3a'/%3E%3Cpath d='M10 6 l3 -3 l3 3 l-3 3z' fill='%2300a95c'/%3E%3Cpath d='M30 6 l3 -3 l3 3 l-3 3z' fill='%23d01c1f'/%3E%3C/svg%3E");
+  background-size:40px 12px;background-repeat:repeat-x}
+#aman-escape .ae-top{position:sticky}
+#aman-escape .ae-top::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:6px;opacity:.85;background-size:20px 6px}
+#aman-escape .hero{border-color:rgba(227,178,107,.6)}
+#aman-escape .hero .over{background:linear-gradient(90deg,rgba(4,11,28,.72),rgba(4,11,28,0));border-radius:16px 0 0 0}
+#aman-escape[dir=rtl] .hero .over{background:linear-gradient(-90deg,rgba(4,11,28,.72),rgba(4,11,28,0))}
+#aman-escape .heritage{border:1px solid var(--sand);border-radius:14px;overflow:hidden;background:linear-gradient(180deg,rgba(58,36,20,.55),rgba(9,28,62,.85));
+  box-shadow:0 0 0 1px rgba(227,178,107,.15),0 0 18px rgba(227,178,107,.18)}
+#aman-escape .heritage .pattern{height:12px}
+#aman-escape .heritage .hbody{padding:14px 16px}
+#aman-escape .hhead{display:flex;gap:12px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+#aman-escape .hhead small{display:block;color:var(--sand);font-weight:700;letter-spacing:.02em}
+#aman-escape .hhead b{font-size:17px;color:var(--lime)}
+#aman-escape .hic{font-size:30px;filter:drop-shadow(0 0 8px rgba(227,178,107,.6))}
+#aman-escape .heritage p{margin:0 0 8px;line-height:1.7;color:#f1e6d2}
+#aman-escape .hsrc{color:#bfa57d;font-size:11px}
+#aman-escape .hnav{display:flex;align-items:center;gap:8px}
+#aman-escape .hnav .btn{padding:6px 14px;min-width:44px;min-height:40px}
+#aman-escape .hcar{margin-top:16px}
+#aman-escape .unlock{max-width:680px;margin:18px auto 0;text-align:start}
+#aman-escape .unlock h3{color:var(--sand);font-size:16px;margin-bottom:10px;text-align:center}
+#aman-escape .album{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#aman-escape .acard{border:1px dashed var(--line-soft);border-radius:12px;padding:10px 6px;text-align:center;opacity:.45;font-size:11px;line-height:1.3}
+#aman-escape .acard span{display:block;font-size:24px;margin-bottom:4px}
+#aman-escape .acard.on{opacity:1;border:1px solid var(--sand);background:rgba(227,178,107,.1);cursor:pointer}
+#aman-escape #ae-albumcard:not(:empty){margin-top:12px}
+/* city map */
+#aman-escape .nkmap{aspect-ratio:900/560;border-color:rgba(227,178,107,.35)}
+#aman-escape .nkmap .mg{stroke:#1b3b70;stroke-width:1;opacity:.5}
+#aman-escape .nkmap .mb{fill:#1a2c4f;stroke:#2c4f86;stroke-width:.5;opacity:.75}
+#aman-escape .nkmap .road{stroke:#e3b26b;stroke-width:4;fill:none;opacity:.55;stroke-linecap:round}
+#aman-escape .nkmap .rl{fill:#e3b26b;font-size:11px;opacity:.85}
+#aman-escape .nkmap .qt{fill:#9fb4d8;font-size:15px;font-weight:700;opacity:.55}
+#aman-escape .nkmap .ocean{fill:#9fd8ff;font-size:13px;opacity:.7;writing-mode:vertical-rl}
+#aman-escape .nkmap .pipe{stroke:#33d6ff;stroke-width:3;stroke-dasharray:8 6;fill:none;opacity:.8}
+#aman-escape .nkmap .pipel{fill:#7cc4ff;font-size:11px}
+#aman-escape .nkmap .pl{fill:#f3e6cc;font-size:11.5px;font-weight:600;paint-order:stroke;stroke:#0d1a33;stroke-width:3px}
+#aman-escape .nkmap .poi{cursor:pointer}
+#aman-escape .nkmap .poi:hover rect,#aman-escape .nkmap .poi:focus rect{fill:#ffd27a}
+#aman-escape .nkmap text{font-family:Inter,Cairo,sans-serif}
+@media (max-width:760px){#aman-escape .album{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+</style>
+</head>
+<body style="margin:0;background:#040b1c">
+
+<!-- ============ EMBED START: copy this <div> + the <style> above + the <script> below into your main app ============ -->
+<div id="aman-escape">
+  <header class="ae-top">
+    <div class="logo" data-go="home" aria-label="AMAN">
+      <svg width="34" height="38" viewBox="0 0 34 38" aria-hidden="true"><path d="M17 2 31 7v11c0 9-6 15-14 18C9 33 3 27 3 18V7z" fill="none" stroke="#33d6ff" stroke-width="2.5"/><path d="M11 18l4 4 8-9" fill="none" stroke="#33d6ff" stroke-width="3" stroke-linecap="round"/></svg>
+      <div><b>AMAN</b><small>Technologies</small></div>
+    </div>
+    <nav id="ae-nav"></nav>
+    <div class="lang" role="group" aria-label="اللغة / Langue / Language"><button data-lang="ar">ع</button><button data-lang="fr">FR</button><button data-lang="en">EN</button></div>
+  </header>
+  <main id="ae-view" aria-live="polite"></main>
+</div>
+<!-- ============ EMBED END ============ -->
+
+<script>
+/* AMAN Cyber City: Nouakchott — Cyber Escape Challenge v3
+   5 levels × 4 phases (Apprendre · Détecter · Protéger · Comprendre), AR / FR / EN.
+   Host-app integration: set window.AMAN_CONFIG = { hostName:{ar:"…",fr:"…",en:"…"} } before this script. */
+(function(){
+const CFG = Object.assign({ hostName:{ar:"تطبيقنا",fr:"notre application",en:"our application"} }, window.AMAN_CONFIG || {});
+const root = document.getElementById('aman-escape');
+const view = document.getElementById('ae-view');
+const LANGS = ['ar','fr','en'];
+const store = {
+  get(k,d){try{const v=localStorage.getItem('aman3_'+k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('aman3_'+k,JSON.stringify(v))}catch(e){}}
+};
+let lang = store.get('lang','fr'); if(!LANGS.includes(lang)) lang='fr';
+const tri = (fr,en,ar) => ({fr,en,ar});
+const L = o => (o==null?'':typeof o==='string'?o:(o[lang]??o.fr));
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = s => { s=Math.max(0,s); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); };
+const LTR = s => `<bdi dir="ltr">${s}</bdi>`;
+
+/* ================= UI strings ================= */
+const T = {
+ fr:{didyouknow:"Le saviez-vous ?",source:"Source",unlocked:"Carte patrimoine débloquée !",album:"Album du patrimoine",album_s:"Débloquez une carte à chaque mission réussie.",map_note:"Carte schématique inspirée de Nouakchott — cliquez sur les ◆ pour découvrir le patrimoine.",prev:"Précédent",next:"Suivant",heritage_t:"Patrimoine de Nouakchott",nav_home:"Accueil",nav_map:"Carte",nav_lb:"Classement",nav_profile:"Profil",
+  tagline:"Protégez la ville. Sécurisez son avenir.",login:"Connexion",pseudo:"Nom de joueur",pseudo_ph:"ex. CyberLion",
+  start:"Entrer dans la ville",guest:"Jouer en invité",or:"ou",login_note:"Aucun mot de passe : votre progression reste sur cet appareil.",
+  home_intro:"Le groupe de pirates « Sahel Noir » veut paralyser Nouakchott en une seule nuit. Suivez ses attaques sur la carte, neutralisez-les une par une et récupérez les fragments de la clé qui arrêtera l'attaque finale.",
+  play:"Jouer",t_tuto:"Tutoriel",t_tuto_s:"Apprendre",t_mis:"Missions",t_mis_s:"Relever le défi",t_lb:"Classement",t_lb_s:"Se mesurer",t_rw:"Récompenses",t_rw_s:"Gagner",
+  ctx:"Cyber Escape Challenge · section de ",op:"Opération Sahel Noir",
+  map_title:"Carte de Nouakchott",map_sub:"Cliquez sur la zone attaquée (en rouge) pour lancer la mission",
+  city_state:"État de la ville",global_sec:"Sécurité globale",alerts:"Alertes",alert_ok:"Toutes les attaques ont été neutralisées. Nouakchott est sauvée !",
+  details:"Lancer la mission",s_attack:"Attaque en cours",s_secure:"Sécurisée",s_locked:"Verrouillée",
+  locked:"Cette zone n'est pas encore attaquée. Terminez d'abord la mission en cours.",
+  fragments:"Fragments de clé",level:"Niveau",obj:"Objectifs",rewards:"Récompenses",fragment:"Fragment de clé",timeL:"Temps",
+  diff:"Difficulté",hints:"Indices",hint_free:"gratuits",hint_cost:"-{n} pts par indice",hint_none:"aucun indice",
+  rules:"4 étapes : Apprendre, Détecter, Protéger, Comprendre. Chaque erreur coûte {p} % de sécurité et 20 s. La mission échoue si la sécurité tombe à 50 % ou si le temps est écoulé.",
+  begin:"Commencer la mission",back_map:"Retour à la carte",sec:"Sécurité",validate:"Valider",hint:"Indice",no_hint:"Pas d'indice au niveau final !",
+  wrong:"Mauvaise réponse ! -{p} % de sécurité, -20 s.",choose:"Choisissez une réponse.",empty:"Saisissez une réponse.",
+  ph_learn:"Apprendre",ph_detect:"Détecter",ph_protect:"Protéger",ph_understand:"Comprendre",learn_card:"À savoir",
+  win_t:"Mission Réussie !",score:"Score",time:"Temps",badge:"Badge",next_lvl:"Mission suivante",lesson:"Ce que vous avez appris",
+  got_frag:"Fragment de clé récupéré :",final_t:"Nouakchott est sauvée !",final_s:"Vous avez neutralisé les 5 attaques de Sahel Noir.",
+  total:"Score total",all_lessons:"Récapitulatif des 5 leçons",see_lb:"Voir le classement",
+  fail_t:"Mission Échouée !",fail_s:"L'attaque a réussi à compromettre une partie du système…",fail_time:"Le temps est écoulé.",fail_sec:"La sécurité est tombée trop bas.",
+  advice:"Conseil",retry:"Réessayer",explain:"Voir l'explication",
+  lb_title:"Classement des Joueurs",lb_player:"Joueur",lb_score:"Score",lb_mis:"Missions",lb_best:"Soyez le meilleur de Nouakchott !",you:"Vous",
+  pr_level:"Niveau",pr_done:"Missions réussies",pr_total:"Score total",pr_badges:"Badges",pr_ach:"Réalisations",
+  a1:"Première Mission",a2:"Protecteur de la Ville",a3:"Expert Sécurité",logout:"Changer de joueur",reset:"Réinitialiser la progression",
+  tuto_t:"Tutoriel",tuto:["Phishing : faux messages qui imitent une organisation de confiance pour voler des identifiants.",
+   "Force brute : essayer des milliers de mots de passe jusqu'à trouver le bon.",
+   "Injection SQL : glisser du code SQL dans un formulaire ou une URL pour lire la base de données.",
+   "DDoS : des milliers de machines infectées saturent un service pour le rendre indisponible.",
+   "Ransomware : un logiciel chiffre les fichiers et réclame une rançon.",
+   "Encodage ≠ chiffrement : Base64 ou ROT13 se décodent sans clé."],
+  rw_t:"Récompenses",rw:"Chaque mission rapporte des points et un fragment de clé. Terminez les 5 missions pour obtenir le badge Expert Sécurité.",close:"Fermer",
+  tools:"Boîte à outils",b64:"Base64 → texte",rev:"⇄ Inverser",reset_c:"Réinitialiser",decode_err:"Décodage impossible",
+  now:"maintenant",req_min:"Requêtes / min",country:"Pays",process:"Processus",path:"Chemin",network:"Réseau",
+  ransom:"Payez 5 BTC ou la ville restera sans eau."},
+ en:{didyouknow:"Did you know?",source:"Source",unlocked:"Heritage card unlocked!",album:"Heritage album",album_s:"Unlock a card with each mission you complete.",map_note:"Schematic map inspired by Nouakchott — click the ◆ to discover its heritage.",prev:"Previous",next:"Next",heritage_t:"Nouakchott heritage",nav_home:"Home",nav_map:"Map",nav_lb:"Leaderboard",nav_profile:"Profile",
+  tagline:"Protect the city. Secure its future.",login:"Sign in",pseudo:"Player name",pseudo_ph:"e.g. CyberLion",
+  start:"Enter the city",guest:"Play as guest",or:"or",login_note:"No password: your progress stays on this device.",
+  home_intro:"The hacker group \"Sahel Noir\" wants to paralyse Nouakchott in a single night. Track its attacks on the map, neutralise them one by one and collect the key fragments that will stop the final attack.",
+  play:"Play",t_tuto:"Tutorial",t_tuto_s:"Learn",t_mis:"Missions",t_mis_s:"Take the challenge",t_lb:"Leaderboard",t_lb_s:"Compete",t_rw:"Rewards",t_rw_s:"Earn",
+  ctx:"Cyber Escape Challenge · part of ",op:"Operation Sahel Noir",
+  map_title:"Map of Nouakchott",map_sub:"Click the attacked zone (in red) to start the mission",
+  city_state:"City status",global_sec:"Global security",alerts:"Alerts",alert_ok:"All attacks neutralised. Nouakchott is safe!",
+  details:"Start mission",s_attack:"Under attack",s_secure:"Secured",s_locked:"Locked",
+  locked:"This zone is not under attack yet. Finish the current mission first.",
+  fragments:"Key fragments",level:"Level",obj:"Objectives",rewards:"Rewards",fragment:"Key fragment",timeL:"Time",
+  diff:"Difficulty",hints:"Hints",hint_free:"free",hint_cost:"-{n} pts per hint",hint_none:"no hints",
+  rules:"4 steps: Learn, Detect, Protect, Understand. Each mistake costs {p}% security and 20 s. The mission fails if security drops to 50% or time runs out.",
+  begin:"Start the mission",back_map:"Back to the map",sec:"Security",validate:"Submit",hint:"Hint",no_hint:"No hints in the final level!",
+  wrong:"Wrong answer! -{p}% security, -20 s.",choose:"Pick an answer.",empty:"Type an answer.",
+  ph_learn:"Learn",ph_detect:"Detect",ph_protect:"Protect",ph_understand:"Understand",learn_card:"Good to know",
+  win_t:"Mission Accomplished!",score:"Score",time:"Time",badge:"Badge",next_lvl:"Next mission",lesson:"What you learned",
+  got_frag:"Key fragment recovered:",final_t:"Nouakchott is safe!",final_s:"You neutralised all 5 Sahel Noir attacks.",
+  total:"Total score",all_lessons:"Summary of the 5 lessons",see_lb:"See leaderboard",
+  fail_t:"Mission Failed!",fail_s:"The attack compromised part of the system…",fail_time:"Time is up.",fail_sec:"Security fell too low.",
+  advice:"Tip",retry:"Retry",explain:"See explanation",
+  lb_title:"Player Leaderboard",lb_player:"Player",lb_score:"Score",lb_mis:"Missions",lb_best:"Be the best in Nouakchott!",you:"You",
+  pr_level:"Level",pr_done:"Missions completed",pr_total:"Total score",pr_badges:"Badges",pr_ach:"Achievements",
+  a1:"First Mission",a2:"City Protector",a3:"Security Expert",logout:"Switch player",reset:"Reset progress",
+  tuto_t:"Tutorial",tuto:["Phishing: fake messages imitating a trusted organisation to steal credentials.",
+   "Brute force: trying thousands of passwords until one works.",
+   "SQL injection: slipping SQL code into a form or URL to read the database.",
+   "DDoS: thousands of infected machines flood a service to take it down.",
+   "Ransomware: malware encrypts files and demands a ransom.",
+   "Encoding ≠ encryption: Base64 or ROT13 decode without a key."],
+  rw_t:"Rewards",rw:"Each mission gives points and a key fragment. Complete all 5 missions to earn the Security Expert badge.",close:"Close",
+  tools:"Toolbox",b64:"Base64 → text",rev:"⇄ Reverse",reset_c:"Reset",decode_err:"Cannot decode",
+  now:"now",req_min:"Requests / min",country:"Country",process:"Process",path:"Path",network:"Network",
+  ransom:"Pay 5 BTC or the city stays without water."},
+ ar:{didyouknow:"هل تعلم؟",source:"المصدر",unlocked:"فتحت بطاقة تراث جديدة!",album:"ألبوم التراث",album_s:"افتح بطاقة مع كل مهمة تنجزها.",map_note:"خريطة تقريبية مستوحاة من نواكشوط — انقر على ◆ لتكتشف تراثها.",prev:"السابق",next:"التالي",heritage_t:"تراث نواكشوط",nav_home:"الرئيسية",nav_map:"الخريطة",nav_lb:"الترتيب",nav_profile:"الملف الشخصي",
+  tagline:"احمِ المدينة. أمّن مستقبلها.",login:"تسجيل الدخول",pseudo:"اسم اللاعب",pseudo_ph:"مثال: CyberLion",
+  start:"ادخل المدينة",guest:"العب كضيف",or:"أو",login_note:"بلا كلمة سر: يبقى تقدّمك محفوظًا على هذا الجهاز.",
+  home_intro:"تريد مجموعة القراصنة «الساحل الأسود» شلّ نواكشوط في ليلة واحدة. تتبّع هجماتها على الخريطة، وأوقفها واحدة تلو الأخرى، واجمع أجزاء المفتاح الذي سيوقف الهجوم الأخير.",
+  play:"العب",t_tuto:"الدليل",t_tuto_s:"تعلّم",t_mis:"المهام",t_mis_s:"خض التحدي",t_lb:"الترتيب",t_lb_s:"نافِس",t_rw:"المكافآت",t_rw_s:"اربح",
+  ctx:"Cyber Escape Challenge · قسم من ",op:"عملية الساحل الأسود",
+  map_title:"خريطة نواكشوط",map_sub:"انقر على المنطقة المهاجَمة (بالأحمر) لبدء المهمة",
+  city_state:"حالة المدينة",global_sec:"الأمان العام",alerts:"التنبيهات",alert_ok:"تم إيقاف جميع الهجمات. نواكشوط في أمان!",
+  details:"ابدأ المهمة",s_attack:"تحت الهجوم",s_secure:"مؤمَّنة",s_locked:"مقفلة",
+  locked:"هذه المنطقة لم تُهاجَم بعد. أنهِ المهمة الحالية أولًا.",
+  fragments:"أجزاء المفتاح",level:"المستوى",obj:"الأهداف",rewards:"المكافآت",fragment:"جزء المفتاح",timeL:"الوقت",
+  diff:"الصعوبة",hints:"التلميحات",hint_free:"مجانية",hint_cost:"-{n} نقطة لكل تلميح",hint_none:"بلا تلميحات",
+  rules:"4 مراحل: تعلّم، اكتشف، احمِ، افهم. كل خطأ يكلّف {p}% من الأمان و20 ثانية. تفشل المهمة إذا نزل الأمان إلى 50% أو انتهى الوقت.",
+  begin:"ابدأ المهمة",back_map:"العودة إلى الخريطة",sec:"الأمان",validate:"تحقّق",hint:"تلميح",no_hint:"لا تلميحات في المستوى الأخير!",
+  wrong:"إجابة خاطئة! -{p}% من الأمان، -20 ثانية.",choose:"اختر إجابة.",empty:"اكتب إجابة.",
+  ph_learn:"تعلّم",ph_detect:"اكتشف",ph_protect:"احمِ",ph_understand:"افهم",learn_card:"معلومة",
+  win_t:"نجحت المهمة!",score:"النقاط",time:"الوقت",badge:"الشارة",next_lvl:"المهمة التالية",lesson:"ما تعلّمته",
+  got_frag:"حصلت على جزء من المفتاح:",final_t:"نواكشوط في أمان!",final_s:"أوقفت هجمات الساحل الأسود الخمس كلها.",
+  total:"مجموع النقاط",all_lessons:"ملخص الدروس الخمسة",see_lb:"عرض الترتيب",
+  fail_t:"فشلت المهمة!",fail_s:"نجح الهجوم في اختراق جزء من النظام…",fail_time:"انتهى الوقت.",fail_sec:"انخفض الأمان كثيرًا.",
+  advice:"نصيحة",retry:"أعد المحاولة",explain:"عرض الشرح",
+  lb_title:"ترتيب اللاعبين",lb_player:"اللاعب",lb_score:"النقاط",lb_mis:"المهام",lb_best:"كن الأفضل في نواكشوط!",you:"أنت",
+  pr_level:"المستوى",pr_done:"المهام المنجزة",pr_total:"مجموع النقاط",pr_badges:"الشارات",pr_ach:"الإنجازات",
+  a1:"المهمة الأولى",a2:"حامي المدينة",a3:"خبير الأمن",logout:"تغيير اللاعب",reset:"إعادة ضبط التقدّم",
+  tuto_t:"الدليل",tuto:["التصيّد الاحتيالي: رسائل مزيّفة تقلّد جهة موثوقة لسرقة بيانات الدخول.",
+   "القوة العمياء: تجربة آلاف كلمات السر حتى تنجح إحداها.",
+   "حقن SQL: إدخال أوامر SQL في نموذج أو رابط لقراءة قاعدة البيانات.",
+   "حجب الخدمة الموزّع (DDoS): آلاف الأجهزة المصابة تُغرق خدمة حتى تتوقف.",
+   "برنامج الفدية: برنامج يشفّر الملفات ويطلب فدية.",
+   "الترميز ليس تشفيرًا: Base64 وROT13 تُفكّ بلا مفتاح."],
+  rw_t:"المكافآت",rw:"كل مهمة تمنحك نقاطًا وجزءًا من المفتاح. أنهِ المهام الخمس لتحصل على شارة خبير الأمن.",close:"إغلاق",
+  tools:"صندوق الأدوات",b64:"Base64 ← نص",rev:"⇄ عكس",reset_c:"إعادة",decode_err:"تعذّر فك الترميز",
+  now:"الآن",req_min:"طلب / دقيقة",country:"البلد",process:"العملية",path:"المسار",network:"الشبكة",
+  ransom:"ادفعوا 5 BTC وإلا ستبقى المدينة بلا ماء."}
+};
+const t = (k,vars) => { let v=T[lang][k]; if(typeof v==='string'&&vars) for(const n in vars) v=v.replace('{'+n+'}',vars[n]); return v; };
+
+/* ================= content helpers ================= */
+const FINAL_CIPHER = 'WFZZWSBQQlFSID0gUzEgKyBTMiArIFMzICsgUzQ=';   // base64(rot13("KILL CODE = F1 + F2 + F3 + F4"))
+const optList = opts => `<div class="opts">${opts.map(o=>`<button class="opt" data-opt="${o[0]}"><span class="dot"></span><span>${L(o[1])}</span></button>`).join('')}</div>`;
+const mailOpt = m => `<button class="opt" data-opt="${m.id}"><span class="dot"></span><span class="mail"><span class="from" dir="ltr">${esc(m.from)}</span>
+  <span class="subj">${esc(L(m.subj))}</span><span class="body">${esc(L(m.body))}</span><span class="lnk" dir="ltr">🔗 ${esc(m.link)}</span></span></button>`;
+const logBox = lines => `<pre class="log" dir="ltr" tabindex="0">${lines.map(l=>`<span class="${l.bad?'bad':''}">${esc(l.t)}</span>`).join('\n')}</pre>`;
+const side = (a,b) => `<div class="grid2" style="grid-template-columns:1.6fr 1fr">${a}${b}</div>`;
+const toolbox = () => `<div class="tools"><b style="align-self:center">${t('tools')} :</b>
+  <button class="btn ghost" data-tool="b64">${t('b64')}</button><button class="btn ghost" data-tool="rot13">ROT13</button>
+  <button class="btn ghost" data-tool="rev">${t('rev')}</button><button class="btn ghost" data-tool="reset">↺ ${t('reset_c')}</button></div>`;
+const learnCard = l => `<div class="learn">📘 <b>${t('learn_card')} :</b> ${esc(L(l.learn))}</div>`;
+
+const BANK_LOG = [
+ {t:'08:02:11  196.200.40.7    user=fatimetou   SUCCESS'},
+ {t:'08:02:14  102.164.9.77    user=admin       FAIL',bad:1},
+ {t:'08:02:15  102.164.9.77    user=admin       FAIL',bad:1},
+ {t:'08:02:15  102.164.9.77    user=directeur   FAIL',bad:1},
+ {t:'08:02:16  196.200.40.12   user=directeur   SUCCESS'},
+ {t:'08:02:16  102.164.9.77    user=caissier01  FAIL',bad:1},
+ {t:'   ...    102.164.9.77    (+ 412 FAIL)',bad:1},
+ {t:'08:04:57  102.164.9.77    user=caissier01  SUCCESS',bad:1},
+ {t:'08:05:03  10.0.0.1        cron backup      OK'}];
+const HOSP_LOG = [
+ {t:'10:41:02  196.200.11.4   200  GET /patients/dashboard'},
+ {t:'10:41:05  196.200.11.9   200  GET /rendez-vous?date=2026-12-04'},
+ {t:"10:41:07  41.188.66.13   200  GET /patients?id=1' OR '1'='1",bad:1},
+ {t:"10:41:08  41.188.66.13   200  GET /patients?id=1' UNION SELECT nom,nni FROM patients--",bad:1},
+ {t:'10:41:10  196.200.11.4   200  GET /medecins/liste'},
+ {t:"10:41:12  41.188.66.13   302  GET /admin?user=admin'--",bad:1},
+ {t:'10:41:15  196.200.11.22  201  POST /rendez-vous/nouveau'}];
+function chart(){
+  const d=[210,190,230,205,220,48000,47200,49100,48800,47900], mx=49100;
+  return `<div dir="ltr"><div class="chart" role="img" aria-label="DNS requests per minute">${d.map(v=>`<div class="${v>1000?'spike':''}" style="height:${Math.max(3,v/mx*100)}%"><span>${v>1000?Math.round(v/1000)+'k':v}</span></div>`).join('')}</div>
+   <div class="muted" style="font-size:11px;display:flex;justify-content:space-between;margin-top:4px"><span>-10 min</span><span>${t('now')}</span></div></div>`;
+}
+
+/* ================= LEVELS (5 × 4 phases) ================= */
+const LEVELS = [
+ { id:'school', ic:'🎓', x:240,y:150, frag:'SA', time:240, pen:10, hintCost:0, base:100, stars:1,
+   name:tri("École","School","المدرسة"), attack:tri("Phishing","Phishing","التصيّد الاحتيالي"),
+   title:tri("Mission 1 : Le Faux Message","Mission 1: The Fake Message","المهمة 1: الرسالة المزيّفة"),
+   desc:tri("Sahel Noir commence par une cible facile : le lycée de Tevragh-Zeina. Des enseignants reçoivent des e-mails étranges qui demandent leurs identifiants. Trouvez le faux message avant que quelqu'un ne clique.",
+     "Sahel Noir starts with an easy target: the Tevragh-Zeina high school. Teachers are receiving odd emails asking for their credentials. Find the fake message before someone clicks.",
+     "يبدأ الساحل الأسود بهدف سهل: ثانوية تفرغ زينة. يتلقى المعلمون رسائل بريد غريبة تطلب بيانات دخولهم. اعثر على الرسالة المزيّفة قبل أن ينقر عليها أحد."),
+   obj:tri(["Comprendre le phishing","Repérer le faux e-mail","Réagir correctement","Identifier l'indice clé"],["Understand phishing","Spot the fake email","React correctly","Identify the key clue"],["فهم التصيّد الاحتيالي","كشف البريد المزيّف","التصرّف الصحيح","تحديد الدليل الحاسم"]),
+   learn:tri("Le phishing est un faux message (e-mail, SMS) qui imite une organisation de confiance pour vous pousser à donner vos identifiants ou à cliquer sur un lien piégé.",
+     "Phishing is a fake message (email, SMS) imitating a trusted organisation to trick you into giving your credentials or clicking a trapped link.",
+     "التصيّد الاحتيالي رسالة مزيّفة (بريد أو SMS) تقلّد جهة موثوقة لتدفعك إلى إعطاء بيانات دخولك أو النقر على رابط مفخّخ."),
+   lesson:tri("Phishing : un domaine qui imite le vrai (ecole-nkc-mr.net au lieu de ecole-nkc.mr), un ton d'urgence et une demande d'identifiants sont des signaux d'alerte. Si on a cliqué : changer son mot de passe et prévenir l'informatique.",
+     "Phishing: a domain imitating the real one (ecole-nkc-mr.net instead of ecole-nkc.mr), an urgent tone and a request for credentials are red flags. If you clicked: change your password and alert IT.",
+     "التصيّد: نطاق يقلّد النطاق الحقيقي (ecole-nkc-mr.net بدل ecole-nkc.mr) ونبرة مستعجلة وطلب بيانات الدخول كلها علامات خطر. وإن نقرت: غيّر كلمة السر وأبلغ قسم المعلوماتية."),
+   advice:tri("Vérifiez toujours le domaine exact de l'expéditeur et du lien avant de cliquer.","Always check the exact sender and link domain before clicking.","تحقّق دائمًا من النطاق الدقيق للمرسل والرابط قبل النقر."),
+   steps:[
+    { phase:'learn', type:'choice', answer:'b',
+      q:tri("Qu'est-ce que le phishing ?","What is phishing?","ما هو التصيّد الاحتيالي؟"),
+      hint:tri("Relisez la carte « À savoir » ci-dessus.","Re-read the \"Good to know\" card above.","أعد قراءة بطاقة «معلومة» أعلاه."),
+      html:l=>learnCard(l)+optList([['a',tri("Un virus qui chiffre les fichiers","A virus that encrypts files","فيروس يشفّر الملفات")],['b',tri("Un faux message qui imite une source de confiance pour voler des informations","A fake message imitating a trusted source to steal information","رسالة مزيّفة تقلّد مصدرًا موثوقًا لسرقة المعلومات")],['c',tri("Une surcharge du serveur","A server overload","ضغط زائد على الخادم")],['d',tri("Une panne d'électricité","A power cut","انقطاع الكهرباء")]]) },
+    { phase:'detect', type:'choice', answer:'b',
+      q:tri("Trois e-mails sont arrivés dans la boîte des enseignants. Lequel est une tentative de phishing ?","Three emails reached the teachers' inbox. Which one is a phishing attempt?","وصلت ثلاث رسائل إلى بريد المعلمين. أيّها محاولة تصيّد؟"),
+      hint:tri("Comparez les domaines : le vrai domaine de l'école est ecole-nkc.mr.","Compare the domains: the school's real domain is ecole-nkc.mr.","قارن النطاقات: النطاق الحقيقي للمدرسة هو ecole-nkc.mr."),
+      html:()=>`<div class="opts">${[
+        {id:'a',from:'direction@ecole-nkc.mr',subj:tri("Réunion des parents jeudi","Parents' meeting on Thursday","اجتماع أولياء الأمور يوم الخميس"),body:tri("La réunion parents-professeurs aura lieu jeudi à 17h en salle polyvalente.","The parent-teacher meeting is on Thursday at 5pm in the main hall.","يُعقد اجتماع الأولياء والأساتذة يوم الخميس الساعة 17:00 في القاعة متعددة الاستخدامات."),link:'—'},
+        {id:'b',from:'bourses@ecole-nkc-mr.net',subj:tri("Bourses 2027 : dernière chance avant minuit !","2027 grants: last chance before midnight!","منح 2027: آخر فرصة قبل منتصف الليل!"),body:tri("Votre dossier de bourse sera supprimé. Saisissez votre identifiant et votre mot de passe ENT immédiatement.","Your grant file will be deleted. Enter your school login and password immediately.","سيُحذف ملف منحتك. أدخل اسم المستخدم وكلمة السر فورًا."),link:'http://ecole-nkc-mr.net/bourse-login'},
+        {id:'c',from:'it@ecole-nkc.mr',subj:tri("Nouveau Wi-Fi des salles","New classroom Wi-Fi","شبكة Wi-Fi جديدة للقاعات"),body:tri("Le nouveau mot de passe Wi-Fi est affiché en salle des profs. Il ne sera jamais envoyé par e-mail.","The new Wi-Fi password is posted in the staff room. It will never be sent by email.","كلمة سر Wi-Fi الجديدة معلّقة في قاعة الأساتذة، ولن تُرسل أبدًا بالبريد."),link:'—'}
+      ].map(mailOpt).join('')}</div>` },
+    { phase:'protect', type:'choice', answer:'b',
+      q:tri("Un enseignant a déjà cliqué et saisi son mot de passe. Que doit-il faire en premier ?","A teacher already clicked and typed his password. What should he do first?","نقر أحد المعلمين وأدخل كلمة سره. ماذا يجب أن يفعل أولًا؟"),
+      hint:tri("L'attaquant connaît maintenant le mot de passe…","The attacker now knows the password…","المهاجم يعرف الآن كلمة السر…"),
+      html:()=>optList([['a',tri("Supprimer l'e-mail et ne rien dire","Delete the email and say nothing","حذف الرسالة وعدم إخبار أحد")],['b',tri("Changer immédiatement son mot de passe et prévenir le service informatique","Change his password immediately and alert the IT team","تغيير كلمة السر فورًا وإبلاغ قسم المعلوماتية")],['c',tri("Répondre à l'expéditeur pour se plaindre","Reply to the sender to complain","الرد على المرسل للاحتجاج")],['d',tri("Transférer l'e-mail à tous ses collègues","Forward the email to all colleagues","إعادة توجيه الرسالة لكل الزملاء")]]) },
+    { phase:'understand', type:'choice', answer:'b',
+      q:tri("Quel indice prouvait le mieux que l'e-mail était faux ?","Which clue best proved the email was fake?","ما الدليل الذي أثبت أكثر من غيره أن الرسالة مزيّفة؟"),
+      hint:tri("Un vrai e-mail de l'école vient toujours du même domaine.","A real school email always comes from the same domain.","البريد الحقيقي للمدرسة يأتي دائمًا من النطاق نفسه."),
+      html:()=>optList([['a',tri("Il contenait un lien","It contained a link","كانت فيه رابط")],['b',tri("Le domaine ecole-nkc-mr.net imite le vrai domaine ecole-nkc.mr","The domain ecole-nkc-mr.net imitates the real ecole-nkc.mr","النطاق ecole-nkc-mr.net يقلّد النطاق الحقيقي ecole-nkc.mr")],['c',tri("Il a été envoyé le matin","It was sent in the morning","أُرسلت صباحًا")],['d',tri("Il parlait de bourses","It talked about grants","كانت تتحدث عن المنح")]]) } ] },
+
+ { id:'bank', ic:'🏦', x:440,y:350, frag:'HEL', time:240, pen:10, hintCost:25, base:150, stars:2,
+   name:tri("Banque","Bank","البنك"), attack:tri("Force brute","Brute force","القوة العمياء"),
+   title:tri("Mission 2 : La Porte Forcée","Mission 2: The Forced Door","المهمة 2: الباب المخلوع"),
+   desc:tri("Avec les identifiants volés, Sahel Noir s'attaque maintenant à la Banque de Nouakchott. Le portail des employés reçoit des centaines de tentatives de connexion.",
+     "Armed with stolen credentials, Sahel Noir now targets the Bank of Nouakchott. The staff portal is receiving hundreds of login attempts.",
+     "بالبيانات المسروقة يهاجم الساحل الأسود الآن بنك نواكشوط. بوابة الموظفين تتلقى مئات محاولات الدخول."),
+   obj:tri(["Comprendre les mots de passe forts","Identifier l'IP de l'attaquant","Choisir la bonne protection","Trouver le compte compromis"],["Understand strong passwords","Identify the attacker's IP","Choose the right protection","Find the compromised account"],["فهم كلمات السر القوية","تحديد IP المهاجم","اختيار الحماية الصحيحة","إيجاد الحساب المخترَق"]),
+   learn:tri("Une attaque par force brute essaie automatiquement des milliers de mots de passe. Plus un mot de passe est long, plus il faut de temps pour le deviner : une phrase de passe de plusieurs mots est bien plus solide qu'un mot court et compliqué.",
+     "A brute-force attack automatically tries thousands of passwords. The longer a password, the longer it takes to guess: a multi-word passphrase is far stronger than a short complex word.",
+     "هجوم القوة العمياء يجرّب آليًا آلاف كلمات السر. كلما طالت كلمة السر طال وقت تخمينها: عبارة سر من عدة كلمات أقوى بكثير من كلمة قصيرة معقّدة."),
+   lesson:tri("Force brute : des centaines d'échecs depuis une même IP suivis d'un succès = compte compromis. Protection : phrases de passe longues, blocage après plusieurs échecs et double authentification (2FA).",
+     "Brute force: hundreds of failures from one IP followed by a success = compromised account. Protection: long passphrases, lockout after repeated failures and two-factor authentication (2FA).",
+     "القوة العمياء: مئات المحاولات الفاشلة من عنوان واحد ثم نجاح = حساب مخترَق. الحماية: عبارات سر طويلة، وقفل الحساب بعد عدة محاولات فاشلة، والتحقق بخطوتين (2FA)."),
+   advice:tri("Cherchez l'IP qui accumule les échecs, puis la ligne SUCCESS qui la suit.","Look for the IP piling up failures, then the SUCCESS line that follows.","ابحث عن العنوان الذي تتراكم منه المحاولات الفاشلة، ثم سطر SUCCESS الذي يليها."),
+   steps:[
+    { phase:'learn', type:'choice', answer:'d',
+      q:tri("Lequel de ces mots de passe résiste le mieux à une attaque par force brute ?","Which of these passwords best resists a brute-force attack?","أيّ كلمات السر هذه تقاوم هجوم القوة العمياء أكثر؟"),
+      hint:tri("La longueur compte plus que la complexité.","Length matters more than complexity.","الطول أهم من التعقيد."),
+      html:l=>learnCard(l)+optList([['a','<bdi dir="ltr">123456</bdi>'],['b','<bdi dir="ltr">Nouakchott2026</bdi>'],['c','<bdi dir="ltr">M@ur!t4</bdi>'],['d','<bdi dir="ltr">Chameau-Dune-Thé-Vert-42</bdi>']]) },
+    { phase:'detect', type:'choice', answer:'ip2',
+      q:tri("Journal du portail des employés. Quelle adresse IP mène l'attaque ?","Staff portal log. Which IP address is leading the attack?","سجل بوابة الموظفين. أيّ عنوان IP يقود الهجوم؟"),
+      hint:tri("Une seule adresse échoue encore et encore, à quelques secondes d'intervalle.","Only one address fails again and again, seconds apart.","عنوان واحد فقط يفشل مرة بعد مرة بفارق ثوانٍ."),
+      html:()=>side(logBox(BANK_LOG),optList([['ip1',LTR('196.200.40.7')],['ip2',LTR('102.164.9.77')],['ip3',LTR('196.200.40.12')],['ip4',LTR('10.0.0.1')]])) },
+    { phase:'protect', type:'choice', answer:'lock',
+      q:tri("Quelle mesure arrête ce type d'attaque ?","Which measure stops this kind of attack?","أيّ إجراء يوقف هذا النوع من الهجمات؟"),
+      hint:tri("Il faut empêcher l'attaquant d'essayer sans limite.","The attacker must be prevented from trying without limit.","يجب منع المهاجم من المحاولة بلا حدود."),
+      html:()=>optList([['show',tri("Afficher le mot de passe en cas d'erreur","Show the password after an error","إظهار كلمة السر عند الخطأ")],['lock',tri("Bloquer le compte après 5 échecs et activer la double authentification (2FA)","Lock the account after 5 failures and enable two-factor authentication (2FA)","قفل الحساب بعد 5 محاولات فاشلة وتفعيل التحقق بخطوتين (2FA)")],['more',tri("Autoriser plus de tentatives","Allow more attempts","السماح بمحاولات أكثر")],['logs',tri("Désactiver les journaux","Disable the logs","تعطيل السجلات")]]) },
+    { phase:'understand', type:'choice', answer:'caissier01',
+      q:tri("Quel compte a été compromis et doit être réinitialisé en urgence ?","Which account was compromised and must be reset urgently?","أيّ حساب اختُرق ويجب إعادة ضبطه بشكل عاجل؟"),
+      hint:tri("Regardez la dernière ligne venant de l'IP de l'attaquant.","Look at the last line coming from the attacker's IP.","انظر إلى آخر سطر صادر من عنوان المهاجم."),
+      html:()=>side(logBox(BANK_LOG),optList([['admin',LTR('admin')],['fatimetou',LTR('fatimetou')],['caissier01',LTR('caissier01')],['directeur',LTR('directeur')]])) } ] },
+
+ { id:'hosp', ic:'✚', x:480,y:180, frag:'-4', time:210, pen:15, hintCost:50, base:200, stars:3,
+   name:tri("Hôpital","Hospital","المستشفى"), attack:tri("Injection SQL","SQL injection","حقن SQL"),
+   title:tri("Mission 3 : L'Attaque Silencieuse","Mission 3: The Silent Attack","المهمة 3: الهجوم الصامت"),
+   desc:tri("Depuis le réseau de la banque, Sahel Noir vise l'Hôpital national. Le serveur des dossiers patients renvoie des données qu'il ne devrait pas.",
+     "From the bank's network, Sahel Noir targets the National Hospital. The patient-records server is returning data it shouldn't.",
+     "من شبكة البنك يستهدف الساحل الأسود المستشفى الوطني. خادم ملفات المرضى يعيد بيانات لا ينبغي أن يعيدها."),
+   obj:tri(["Comprendre l'injection SQL","Identifier l'attaque dans le journal","Appliquer la bonne correction","Évaluer les données menacées"],["Understand SQL injection","Identify the attack in the log","Apply the right fix","Assess the data at risk"],["فهم حقن SQL","كشف الهجوم في السجل","تطبيق الإصلاح الصحيح","تقدير البيانات المهدَّدة"]),
+   learn:tri("Une injection SQL consiste à glisser du code SQL dans un champ ou une URL. Si le serveur colle ce texte directement dans sa requête, l'attaquant peut lire ou modifier toute la base de données.",
+     "SQL injection means slipping SQL code into a field or URL. If the server pastes that text straight into its query, the attacker can read or change the whole database.",
+     "حقن SQL هو إدخال أوامر SQL في حقل أو رابط. إذا ألصق الخادم هذا النص مباشرة في استعلامه، يستطيع المهاجم قراءة قاعدة البيانات كلها أو تعديلها."),
+   lesson:tri("Injection SQL : la chaîne ' OR '1'='1 force la base à renvoyer toutes les lignes, et UNION SELECT permet de voler d'autres colonnes (ici les NNI des patients). La vraie correction est la requête préparée (paramétrée).",
+     "SQL injection: the string ' OR '1'='1 makes the database return every row, and UNION SELECT steals other columns (here patients' national ID numbers). The real fix is a prepared (parameterised) statement.",
+     "حقن SQL: العبارة ' OR '1'='1 تجبر القاعدة على إعادة كل الأسطر، وUNION SELECT تسرق أعمدة أخرى (هنا الأرقام الوطنية للمرضى). الإصلاح الحقيقي هو الاستعلام المُحضَّر (المُعامَل)."),
+   advice:tri("Une URL contenant des guillemets, OR 1=1 ou UNION SELECT est la signature d'une injection SQL.","A URL with quotes, OR 1=1 or UNION SELECT is the signature of SQL injection.","رابط فيه علامات اقتباس أو OR 1=1 أو UNION SELECT هو بصمة حقن SQL."),
+   steps:[
+    { phase:'learn', type:'choice', answer:'a',
+      q:tri("Que fait une injection SQL ?","What does SQL injection do?","ماذا يفعل حقن SQL؟"),
+      hint:tri("SQL est le langage des bases de données.","SQL is the language of databases.","SQL هي لغة قواعد البيانات."),
+      html:l=>learnCard(l)+optList([['a',tri("Elle insère du code SQL dans une entrée pour manipuler la base de données","It inserts SQL code into an input to manipulate the database","تُدخل أوامر SQL في مُدخل للتلاعب بقاعدة البيانات")],['b',tri("Elle sature le serveur de requêtes","It floods the server with requests","تُغرق الخادم بالطلبات")],['c',tri("Elle vole le Wi-Fi","It steals the Wi-Fi","تسرق شبكة Wi-Fi")],['d',tri("Elle chiffre les fichiers","It encrypts files","تشفّر الملفات")]]) },
+    { phase:'detect', type:'choice', answer:'sql',
+      q:tri("Extrait du journal du serveur des dossiers patients. Identifiez le type d'attaque :","Excerpt of the patient-records server log. Identify the attack type:","مقتطف من سجل خادم ملفات المرضى. حدّد نوع الهجوم:"),
+      hint:tri("Regardez les paramètres d'URL envoyés par 41.188.66.13.","Look at the URL parameters sent by 41.188.66.13.","انظر إلى معاملات الرابط التي أرسلها 41.188.66.13."),
+      html:()=>side(logBox(HOSP_LOG),optList([['phish',tri('Phishing','Phishing','تصيّد احتيالي')],['ddos','DDoS'],['mal',tri('Malware','Malware','برنامج خبيث')],['sql',tri('Injection SQL','SQL injection','حقن SQL')]])) },
+    { phase:'protect', type:'choice', answer:'prep',
+      q:tri("Quelle correction empêche réellement cette attaque ?","Which fix actually prevents this attack?","أيّ إصلاح يمنع هذا الهجوم فعلًا؟"),
+      hint:tri("Les données de l'utilisateur ne doivent jamais être interprétées comme du code SQL.","User data must never be interpreted as SQL code.","يجب ألّا تُفسَّر بيانات المستخدم أبدًا كأوامر SQL."),
+      html:()=>`<div class="mono codebox" dir="ltr">query = "SELECT * FROM patients WHERE id = '" + id + "'"</div>`+optList([['hide',tri("Masquer les messages d'erreur SQL","Hide SQL error messages","إخفاء رسائل أخطاء SQL")],['prep',tri("Utiliser des requêtes préparées (paramétrées)","Use prepared (parameterised) statements","استخدام الاستعلامات المُحضَّرة (المُعامَلة)")],['port',tri("Changer le port du serveur","Change the server port","تغيير منفذ الخادم")],['captcha',tri("Ajouter un CAPTCHA","Add a CAPTCHA","إضافة CAPTCHA")]]) },
+    { phase:'understand', type:'choice', answer:'nni',
+      q:tri("Avec « UNION SELECT nom,nni FROM patients », quelles données l'attaquant voulait-il voler ?","With \"UNION SELECT nom,nni FROM patients\", which data did the attacker want to steal?","بالأمر «UNION SELECT nom,nni FROM patients»، ما البيانات التي أراد المهاجم سرقتها؟"),
+      hint:tri("NNI = Numéro National d'Identification.","NNI = National Identification Number.","NNI = الرقم الوطني للتعريف."),
+      html:()=>logBox(HOSP_LOG.slice(3,4))+optList([['rdv',tri("Les rendez-vous","The appointments","المواعيد")],['nni',tri("Les noms et numéros d'identité nationale (NNI) des patients","Patients' names and national ID numbers (NNI)","أسماء المرضى وأرقامهم الوطنية (NNI)")],['med',tri("La liste des médecins","The list of doctors","قائمة الأطباء")],['wifi',tri("Le mot de passe Wi-Fi","The Wi-Fi password","كلمة سر Wi-Fi")]]) } ] },
+
+ { id:'tel', ic:'📡', x:560,y:95, frag:'2', time:210, pen:15, hintCost:75, base:250, stars:4,
+   name:tri("Télécoms","Telecoms","الاتصالات"), attack:tri("DDoS","DDoS","حجب الخدمة DDoS"),
+   title:tri("Mission 4 : La Tempête","Mission 4: The Storm","المهمة 4: العاصفة"),
+   desc:tri("Pour couvrir son attaque finale, Sahel Noir veut couper Internet dans toute la ville. L'opérateur télécoms reçoit un déluge de requêtes venant de milliers de machines.",
+     "To cover its final attack, Sahel Noir wants to cut the Internet across the city. The telecom operator is flooded with requests from thousands of machines.",
+     "ليغطّي هجومه الأخير، يريد الساحل الأسود قطع الإنترنت عن المدينة كلها. مشغّل الاتصالات يغرق بطلبات من آلاف الأجهزة."),
+   obj:tri(["Comprendre le DDoS","Lire le graphique de trafic","Bloquer la plage réseau malveillante","Comprendre le botnet"],["Understand DDoS","Read the traffic chart","Block the malicious network range","Understand the botnet"],["فهم هجوم DDoS","قراءة رسم حركة البيانات","حظر نطاق الشبكة الخبيث","فهم شبكة البوتات"]),
+   learn:tri("Un DDoS (Distributed Denial of Service) utilise des milliers de machines infectées — un botnet — pour envoyer tellement de requêtes qu'un service ne répond plus. On le repère par un pic énorme et soudain de trafic.",
+     "A DDoS (Distributed Denial of Service) uses thousands of infected machines — a botnet — to send so many requests that a service stops responding. It shows up as a huge, sudden traffic spike.",
+     "هجوم DDoS (حجب الخدمة الموزّع) يستخدم آلاف الأجهزة المصابة — شبكة بوتات — لإرسال طلبات كثيرة جدًا حتى تتوقف الخدمة عن الاستجابة. يُكشف بقفزة ضخمة ومفاجئة في الحركة."),
+   lesson:tri("DDoS : un pic énorme de requêtes venant de nombreuses IP d'un même réseau. On filtre la plage (ici 45.13.0.0/16), on limite le débit (rate limiting) et on s'appuie sur un service anti-DDoS. Bloquer une seule IP ne suffit pas.",
+     "DDoS: a huge spike of requests from many IPs on the same network. Filter the range (here 45.13.0.0/16), apply rate limiting and rely on an anti-DDoS service. Blocking one IP is not enough.",
+     "DDoS: قفزة ضخمة في الطلبات من عناوين كثيرة في الشبكة نفسها. نحظر النطاق (هنا 45.13.0.0/16)، ونحدّ من معدل الطلبات، ونستعين بخدمة مضادة لـ DDoS. حظر عنوان واحد لا يكفي."),
+   advice:tri("Toutes les IP malveillantes partagent le même début : une plage /16 couvre x.y.0.0 à x.y.255.255.","All malicious IPs share the same prefix: a /16 range covers x.y.0.0 to x.y.255.255.","كل العناوين الخبيثة تبدأ بالبادئة نفسها: النطاق ‎/16 يغطي من x.y.0.0 إلى x.y.255.255."),
+   steps:[
+    { phase:'learn', type:'choice', answer:'dist',
+      q:tri("Que signifie le premier « D » de DDoS ?","What does the first \"D\" in DDoS stand for?","ماذا يعني حرف «D» الأول في DDoS؟"),
+      hint:tri("L'attaque vient de nombreuses machines réparties partout.","The attack comes from many machines spread everywhere.","الهجوم يأتي من أجهزة كثيرة موزّعة في كل مكان."),
+      html:l=>learnCard(l)+optList([['direct',tri("Direct","Direct","Direct — مباشر")],['dist',tri("Distributed (distribué)","Distributed","Distributed — موزّع")],['dig',tri("Digital (numérique)","Digital","Digital — رقمي")],['dbl',tri("Double","Double","Double — مزدوج")]]) },
+    { phase:'detect', type:'choice', answer:'ddos',
+      q:tri("Requêtes par minute reçues par le serveur DNS de l'opérateur. Quel type d'attaque est en cours ?","Requests per minute received by the operator's DNS server. What kind of attack is under way?","عدد الطلبات في الدقيقة على خادم DNS للمشغّل. ما نوع الهجوم الجاري؟"),
+      hint:tri("Le but n'est pas de voler des données mais de saturer le service.","The goal is not to steal data but to overwhelm the service.","الهدف ليس سرقة البيانات بل إغراق الخدمة."),
+      html:()=>side(chart(),optList([['phish',tri('Phishing','Phishing','تصيّد احتيالي')],['ddos','DDoS'],['brute',tri('Force brute','Brute force','القوة العمياء')],['sql',tri('Injection SQL','SQL injection','حقن SQL')]])) },
+    { phase:'protect', type:'text', ph:'x.x.x.x/xx',
+      check:v=>/^45\.13(\.0\.0\/16|\.\*\.\*|\.\*|\.0\.0\/255\.255\.0\.0)$/.test(v.replace(/\s/g,'')),
+      q:tri("Voici les sources les plus actives. Saisissez la plage réseau (notation CIDR) à bloquer sur le pare-feu :","Here are the most active sources. Enter the network range (CIDR notation) to block on the firewall:","هذه أكثر المصادر نشاطًا. اكتب نطاق الشبكة (بصيغة CIDR) الذي يجب حظره في الجدار الناري:"),
+      hint:tri("Les 4 IP malveillantes commencent toutes par 45.13 — format attendu : 45.13.0.0/16","The 4 malicious IPs all start with 45.13 — expected format: 45.13.0.0/16","العناوين الخبيثة الأربعة تبدأ كلها بـ 45.13 — الصيغة المطلوبة: 45.13.0.0/16"),
+      html:()=>`<div class="scroll"><table class="data mono"><thead><tr><th>IP</th><th>${t('req_min')}</th><th>${t('country')}</th></tr></thead><tbody>
+        ${[['45.13.22.8','9 812','??'],['45.13.97.140','9 640','??'],['45.13.5.61','9 433','??'],['45.13.180.2','9 120','??'],['196.200.11.4','41','MR'],['41.188.2.9','37','MR']]
+          .map(r=>`<tr${r[2]==='??'?' class="badrow"':''}><td dir="ltr">${r[0]}</td><td dir="ltr">${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>` },
+    { phase:'understand', type:'choice', answer:'botnet',
+      q:tri("Pourquoi bloquer une seule adresse IP ne suffit-il pas contre un DDoS ?","Why isn't blocking a single IP address enough against a DDoS?","لماذا لا يكفي حظر عنوان IP واحد ضد هجوم DDoS؟"),
+      hint:tri("Combien de machines participent à l'attaque ?","How many machines take part in the attack?","كم جهازًا يشارك في الهجوم؟"),
+      html:()=>optList([['botnet',tri("Parce que l'attaque vient de milliers de machines (un botnet)","Because the attack comes from thousands of machines (a botnet)","لأن الهجوم يأتي من آلاف الأجهزة (شبكة بوتات)")],['vpn',tri("Parce que le pare-feu est éteint","Because the firewall is off","لأن الجدار الناري مطفأ")],['pass',tri("Parce que le mot de passe est faible","Because the password is weak","لأن كلمة السر ضعيفة")],['dns',tri("Parce que le DNS n'existe pas","Because DNS doesn't exist","لأن DNS غير موجود")]]) } ] },
+
+ { id:'water', ic:'💧', x:680,y:410, frag:null, time:300, pen:20, hintCost:null, base:300, stars:5,
+   name:tri("Station d'eau","Water station","محطة المياه"), attack:tri("Ransomware","Ransomware","برنامج الفدية"),
+   title:tri("Mission 5 : L'Eau en Otage","Mission 5: Water Held Hostage","المهمة 5: الماء رهينة"),
+   desc:tri("Attaque finale ! Un ransomware a chiffré les systèmes de la station de pompage qui alimente la ville en eau potable. Trouvez le processus malveillant, décodez le message de Sahel Noir et utilisez vos 4 fragments de clé pour l'arrêter.",
+     "Final attack! Ransomware has encrypted the systems of the pumping station that supplies the city's drinking water. Find the malicious process, decode Sahel Noir's message and use your 4 key fragments to stop it.",
+     "الهجوم الأخير! شفّر برنامج فدية أنظمة محطة الضخ التي تزوّد المدينة بماء الشرب. اعثر على العملية الخبيثة، وفكّ رسالة الساحل الأسود، واستخدم أجزاء المفتاح الأربعة لإيقافه."),
+   obj:tri(["Comprendre le ransomware","Repérer le processus malveillant","Désamorcer avec le code final","Choisir la meilleure prévention"],["Understand ransomware","Spot the malicious process","Defuse with the final code","Choose the best prevention"],["فهم برامج الفدية","كشف العملية الخبيثة","التعطيل بالرمز النهائي","اختيار أفضل وقاية"]),
+   learn:tri("Un ransomware chiffre les fichiers d'un système et exige une rançon pour les rendre. Il se cache souvent derrière un nom qui ressemble à un programme Windows légitime.",
+     "Ransomware encrypts a system's files and demands a ransom to give them back. It often hides behind a name that looks like a legitimate Windows program.",
+     "برنامج الفدية يشفّر ملفات النظام ويطلب فدية لإعادتها. وغالبًا ما يختبئ خلف اسم يشبه برنامجًا شرعيًا في Windows."),
+   lesson:tri("Ransomware : un processus au nom presque identique à un processus système (svch0st.exe au lieu de svchost.exe), lancé depuis un dossier inhabituel, est suspect. Base64 et ROT13 ne protègent rien. Sauvegardes hors ligne et mises à jour sont la meilleure défense ; ne jamais payer la rançon.",
+     "Ransomware: a process named almost like a system process (svch0st.exe instead of svchost.exe), running from an unusual folder, is suspicious. Base64 and ROT13 protect nothing. Offline backups and updates are the best defence; never pay the ransom.",
+     "برنامج الفدية: عملية باسم شبه مطابق لعملية نظام (svch0st.exe بدل svchost.exe) تعمل من مجلد غير معتاد مشبوهة. Base64 وROT13 لا يحميان شيئًا. النسخ الاحتياطية غير المتصلة والتحديثات هي أفضل دفاع؛ ولا تدفع الفدية أبدًا."),
+   advice:tri("Comparez les noms lettre par lettre et regardez le chemin d'exécution. Pour le message : Base64 d'abord, puis ROT13.","Compare names letter by letter and check the run path. For the message: Base64 first, then ROT13.","قارن الأسماء حرفًا حرفًا وانظر إلى مسار التشغيل. وللرسالة: Base64 أولًا ثم ROT13."),
+   steps:[
+    { phase:'learn', type:'choice', answer:'enc',
+      q:tri("Que fait un ransomware ?","What does ransomware do?","ماذا يفعل برنامج الفدية؟"),
+      html:l=>learnCard(l)+optList([['spam',tri("Il envoie des publicités","It sends adverts","يرسل إعلانات")],['enc',tri("Il chiffre les fichiers et exige une rançon","It encrypts files and demands a ransom","يشفّر الملفات ويطلب فدية")],['slow',tri("Il ralentit seulement l'écran","It only slows the screen","يبطّئ الشاشة فقط")],['wifi',tri("Il vole le Wi-Fi","It steals the Wi-Fi","يسرق شبكة Wi-Fi")]]) },
+    { phase:'detect', type:'choice', answer:'p3',
+      q:tri("Liste des processus du serveur de pompage. Lequel est le ransomware ?","Process list of the pumping server. Which one is the ransomware?","قائمة العمليات في خادم الضخ. أيّها برنامج الفدية؟"),
+      html:()=>`<div class="ransom" dir="ltr">⚠ YOUR FILES ARE ENCRYPTED — SAHEL NOIR ⚠</div><p class="ransom-sub">${t('ransom')}</p>
+       <div class="scroll"><table class="data mono"><thead><tr><th></th><th>${t('process')}</th><th>${t('path')}</th><th>CPU</th><th>${t('network')}</th></tr></thead><tbody>
+       ${[['p1','svchost.exe','C:\\Windows\\System32\\','2 %','—'],['p2','scada_hmi.exe','C:\\Program Files\\SCADA\\','6 %','10.0.5.2'],['p3','svch0st.exe','C:\\Users\\Public\\Temp\\','97 %','45.13.22.8'],['p4','lsass.exe','C:\\Windows\\System32\\','1 %','—'],['p5','explorer.exe','C:\\Windows\\','3 %','—']]
+         .map(r=>`<tr><td><button class="opt mini" data-opt="${r[0]}" aria-label="${r[1]}"><span class="dot"></span></button></td><td dir="ltr">${r[1]}</td><td dir="ltr">${esc(r[2])}</td><td dir="ltr">${r[3]}</td><td dir="ltr">${r[4]}</td></tr>`).join('')}</tbody></table></div>` },
+    { phase:'protect', type:'text', ph:'XXXXX-XX', decode:true,
+      check:v=>v.toUpperCase().replace(/\s/g,'').endsWith('SAHEL-42'),
+      q:tri("Sahel Noir a laissé ce message dans le processus. Décodez-le avec la boîte à outils, puis saisissez le code d'arrêt final.","Sahel Noir left this message in the process. Decode it with the toolbox, then enter the final kill code.","ترك الساحل الأسود هذه الرسالة داخل العملية. فكّها بصندوق الأدوات، ثم أدخل رمز الإيقاف النهائي."),
+      html:()=>`<div class="cipher" id="ae-cipher" dir="ltr">${esc(M.cipher)}</div>${toolbox()}` },
+    { phase:'understand', type:'choice', answer:'backup',
+      q:tri("Quelle est la meilleure protection contre un futur ransomware ?","What is the best protection against a future ransomware?","ما أفضل حماية من برنامج فدية في المستقبل؟"),
+      html:()=>optList([['pay',tri("Payer la rançon rapidement","Pay the ransom quickly","دفع الفدية بسرعة")],['backup',tri("Des sauvegardes hors ligne régulières et des mises à jour","Regular offline backups and updates","نسخ احتياطية دورية غير متصلة وتحديثات منتظمة")],['av',tri("Désactiver l'antivirus","Disable the antivirus","تعطيل مضاد الفيروسات")],['rename',tri("Renommer les fichiers","Rename the files","إعادة تسمية الملفات")]]) } ] }
+];
+const PHASES = ['learn','detect','protect','understand'];
+const FINAL_CODE = LEVELS.slice(0,4).map(l=>l.frag).join('');   // SAHEL-42
+/* ================= HERITAGE — Nouakchott & Mauritanie (faits vérifiés, voir docs/SOURCES.md) ================= */
+const HERITAGE = {
+  capital:{ ic:'🏛️', src:'Wikipedia · Universalis',
+    title:tri("Une capitale née en 1958","A capital born in 1958","عاصمة وُلدت عام 1958"),
+    text:tri("Avant 1958, Nouakchott n'était qu'un petit village côtier. Le chantier de la capitale a commencé en mars 1958, pour une ville prévue pour 15 000 habitants. Les bases étaient prêtes pour l'indépendance, le 28 novembre 1960. Dès le milieu des années 1980, on comptait déjà 400 000 à 500 000 habitants.",
+      "Before 1958, Nouakchott was just a small coastal village. Building the capital began in March 1958, for a city planned for 15,000 people. The basics were ready for independence on 28 November 1960. By the mid-1980s, it already had 400,000 to 500,000 inhabitants.",
+      "قبل عام 1958 كانت نواكشوط قرية ساحلية صغيرة. بدأ بناء العاصمة في مارس 1958 لمدينة صُمّمت لـ 15 ألف ساكن، واكتملت أساسياتها مع الاستقلال في 28 نوفمبر 1960. وفي منتصف الثمانينيات كان عدد سكانها قد بلغ ما بين 400 و500 ألف نسمة.") },
+  ksar:{ ic:'🧱', src:'Encyclopædia Universalis',
+    title:tri("Le Ksar, cœur historique","The Ksar, historic heart","لكصر، القلب التاريخي"),
+    text:tri("La ville s'est étendue à partir du Ksar, l'ancien village fortifié, à l'abri d'un cordon de dunes littorales. Contrairement aux villes du Maghreb, elle ne s'est pas organisée autour d'une médina, mais autour de ses nombreux marchés.",
+      "The city grew outwards from the Ksar, the old fortified village, sheltered behind a ridge of coastal dunes. Unlike Maghreb cities, it did not grow around a medina but around its many markets.",
+      "توسّعت المدينة انطلاقًا من لكصر، القرية القديمة المحصّنة، في حماية شريط من الكثبان الساحلية. وعلى عكس مدن المغرب العربي، لم تنتظم حول مدينة قديمة، بل حول أسواقها الكثيرة.") },
+  saudi:{ ic:'🕌', src:'Wikipedia',
+    title:tri("La Mosquée saoudienne","The Saudi Mosque","الجامع السعودي"),
+    text:tri("Appelée aussi Grande Mosquée de Nouakchott (en arabe : جامع المدينة المنورة), elle a été achevée en 2012. Ses deux minarets élancés dominent le centre-ville, sur un site de 54 000 m².",
+      "Also called the Nouakchott Grand Mosque (Arabic: جامع المدينة المنورة), it was completed in 2012. Its two slender minarets dominate the city centre, on a 54,000 m² site.",
+      "يُعرف أيضًا بالجامع الكبير في نواكشوط واسمه «جامع المدينة المنورة»، واكتمل بناؤه عام 2012. تعلو مئذنتاه النحيلتان وسط المدينة، على موقع مساحته 54 ألف متر مربع.") },
+  maroc:{ ic:'🕌', src:'Wikipedia · Lonely Planet',
+    title:tri("La Mosquée marocaine","The Moroccan Mosque","المسجد المغربي"),
+    text:tri("Connue pour sa façade d'un blanc éclatant, elle se trouve au sud de l'avenue Gamal Abdel Nasser, vers le Cinquième. Son unique minaret mesure 55 mètres.",
+      "Known for its dazzling white facade, it stands south of Gamal Abdel Nasser Avenue, towards the Cinquième district. Its single minaret is 55 metres tall.",
+      "يشتهر بواجهته البيضاء الناصعة، ويقع جنوب شارع جمال عبد الناصر باتجاه الحي الخامس (لسبخة). له مئذنة واحدة يبلغ ارتفاعها 55 مترًا.") },
+  port:{ ic:'🛶', src:'Le Routard · Lonely Planet · Atlas Obscura',
+    title:tri("Le Port de pêche artisanale","The artisanal fishing port","ميناء الصيد التقليدي"),
+    text:tri("C'est le site le plus emblématique de la ville. Chaque fin d'après-midi, des centaines de pirogues colorées reviennent de l'Atlantique. Comme il n'y a pas de digue, elles sont tirées sur le sable à la force des bras, puis le poisson part vers le marché.",
+      "It is the city's most iconic sight. Every late afternoon, hundreds of colourful pirogues return from the Atlantic. With no harbour wall, they are hauled onto the sand by hand, then the catch heads to the market.",
+      "هو أشهر معالم المدينة. في آخر كل عصر تعود مئات الزوارق الملوّنة من المحيط الأطلسي. ولأنه لا يوجد حاجز للأمواج، تُسحب على الرمل بقوة السواعد، ثم ينطلق السمك إلى السوق.") },
+  musee:{ ic:'📜', src:'Wikipedia',
+    title:tri("Musée national et manuscrits","National Museum and manuscripts","المتحف الوطني والمخطوطات"),
+    text:tri("Installé en 1972 dans un bâtiment de deux étages, le Musée national expose des objets néolithiques et des pièces issues des fouilles de Koumbi Saleh, Aoudaghost, Tichitt et Ouadane. Le même bâtiment abrite la Bibliothèque nationale et le Centre de conservation des manuscrits.",
+      "Housed since 1972 in a two-storey building, the National Museum displays Neolithic objects and finds from the excavations of Koumbi Saleh, Aoudaghost, Tichitt and Ouadane. The same building houses the National Library and the manuscripts conservation centre.",
+      "يقع المتحف الوطني منذ 1972 في مبنى من طابقين، ويعرض قطعًا من العصر الحجري الحديث ولقى من حفريات كومبي صالح وأودغست وتيشيت ووادان. ويضم المبنى نفسه المكتبة الوطنية ومركز حفظ المخطوطات.") },
+  ksour:{ ic:'🏜️', src:'UNESCO',
+    title:tri("Les anciens Ksour (UNESCO)","The ancient Ksour (UNESCO)","المدن القديمة (اليونسكو)"),
+    text:tri("Ouadane, Chinguetti, Tichitt et Oualata sont inscrites au patrimoine mondial depuis 1996. Fondées aux XIe et XIIe siècles, elles servaient de centres de commerce et de savoir pour les caravanes du Sahara. Leurs maisons à patio entourent une mosquée au minaret carré, et celui de Chinguetti est orné de cinq œufs d'autruche.",
+      "Ouadane, Chinguetti, Tichitt and Oualata have been World Heritage sites since 1996. Founded in the 11th and 12th centuries, they were trade and learning centres for Saharan caravans. Their patio houses surround a mosque with a square minaret, and Chinguetti's is decorated with five ostrich eggs.",
+      "وادان وشنقيط وتيشيت وولاتة مسجّلة في التراث العالمي منذ 1996. أُسّست في القرنين الحادي عشر والثاني عشر، وكانت مراكز تجارة وعلم لقوافل الصحراء. منازلها ذات الأفنية تحيط بمسجد مئذنته مربّعة، ومئذنة شنقيط مزيّنة بخمس بيضات نعام.") },
+  water:{ ic:'💧', src:'BAD · ENSAM · Le360',
+    title:tri("L'eau du fleuve Sénégal","Water from the Senegal River","ماء نهر السنغال"),
+    text:tri("Pendant longtemps, la ville a bu l'eau de la nappe d'Idini, à environ 60 km. Depuis fin 2010, le projet Aftout Es-Saheli achemine l'eau du fleuve Sénégal jusqu'à Nouakchott, et près d'un million d'habitants y ont désormais accès.",
+      "For a long time, the city drank from the Idini aquifer, about 60 km away. Since late 2010, the Aftout Es-Saheli project has brought water from the Senegal River to Nouakchott, and nearly a million residents now have access to it.",
+      "ظلّت المدينة طويلًا تشرب من حوض إديني على بُعد نحو 60 كلم. ومنذ نهاية 2010 يجلب مشروع آفطوط الساحلي ماء نهر السنغال إلى نواكشوط، ويستفيد منه اليوم قرابة مليون ساكن.") }
+};
+const HOME_FACTS = ['capital','ksar','port','saudi','maroc','musee','ksour','water'];
+// heritage card unlocked by each mission (same order as LEVELS)
+const LEVEL_HERITAGE = ['musee','ksar','saudi','port','water'];
+// clickable landmarks on the map
+const POIS = [
+  {k:'port',  x:150, y:330, name:tri("Port de pêche","Fishing port","ميناء الصيد")},
+  {k:'saudi', x:352, y:240, name:tri("Mosquée saoudienne","Saudi Mosque","الجامع السعودي")},
+  {k:'musee', x:395, y:198, name:tri("Musée national","National Museum","المتحف الوطني")},
+  {k:'maroc', x:322, y:372, name:tri("Mosquée marocaine","Moroccan Mosque","المسجد المغربي")},
+  {k:'ksar',  x:560, y:262, name:tri("Ksar historique","Historic Ksar","لكصر التاريخي")}
+];
+const QUARTERS = [
+  [tri("Tevragh-Zeina","Tevragh-Zeina","تفرغ زينة"),205,205],[tri("Ksar","Ksar","لكصر"),610,234],[tri("Capitale","Capitale","العاصمة"),330,292],
+  [tri("Sebkha","Sebkha","لسبخة"),215,430],[tri("El Mina","El Mina","الميناء"),300,520],[tri("Arafat","Arafat","عرفات"),540,500],
+  [tri("Toujounine","Toujounine","توجنين"),815,352],[tri("Dar Naïm","Dar Naïm","دار النعيم"),720,240],[tri("Teyarett","Teyarett","تيارت"),330,70]
+];
+
+const heritageCard = (k, extra='') => { const h=HERITAGE[k];
+  return `<div class="heritage" data-h="${k}"><div class="pattern" aria-hidden="true"></div>
+   <div class="hbody"><div class="hhead"><span class="hic">${h.ic}</span><div><small>${t('didyouknow')}</small><b>${esc(L(h.title))}</b></div>${extra}</div>
+   <p>${esc(L(h.text))}</p><small class="hsrc">${t('source')} : ${esc(h.src)}</small></div></div>`; };
+
+/* ---------- scene: Nouakchott au crépuscule ---------- */
+let SCENE=null, SCENE_LANG=null;
+function scene(){
+  if(SCENE) return SCENE;
+  const r=i=>((Math.sin(i*99.1)+1)/2);
+  let stars=''; for(let i=0;i<60;i++) stars+=`<circle cx="${(r(i)*1000).toFixed(0)}" cy="${(r(i+7)*170).toFixed(0)}" r="${r(i+3)>.85?1.6:.9}" fill="#fff" opacity="${(.35+r(i+5)*.6).toFixed(2)}"/>`;
+  // Moorish houses: flat roofs + triangular merlons, lime white / ochre
+  let houses='';
+  const H=[[0,250,70,60],[60,262,55,48],[110,240,80,70],[185,258,60,52],[240,236,90,74],[325,252,60,58],
+           [760,246,70,64],[825,258,60,52],[880,238,80,72],[955,256,60,54]];
+  H.forEach(([x,y,w,h],i)=>{ const col=i%3===0?'#d9c3a0':i%3===1?'#c79a62':'#e8dcc4';
+    let mer=''; for(let m=x+3;m<x+w-6;m+=10) mer+=`<path d="M${m} ${y} l4 -7 l4 7z" fill="${col}"/>`;
+    let win=''; for(let wx=x+8;wx<x+w-10;wx+=18) win+=`<rect x="${wx}" y="${y+16}" width="8" height="12" rx="4" fill="${r(wx+i)>.45?'#ffcf7a':'#3a2a1a'}" opacity=".9"/>`;
+    houses+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${col}" opacity=".93"/>${mer}${win}
+      <rect x="${x+w/2-6}" y="${y+h-20}" width="12" height="20" rx="6" fill="#6b4a2b"/>`; });
+  // Saudi Mosque: wide sand base, central dome, two slender minarets
+  const mosque=`<g>
+    <rect x="455" y="205" width="230" height="105" fill="#e6d2ae"/>
+    ${[0,1,2,3,4,5,6].map(i=>`<path d="M${470+i*30} 300 v-38 a10 10 0 0 1 20 0 v38z" fill="#7a5a36"/>`).join('')}
+    <rect x="455" y="200" width="230" height="8" fill="#d4bc92"/>
+    <path d="M520 200 a50 42 0 0 1 100 0z" fill="#efe2c6"/><rect x="566" y="146" width="4" height="14" fill="#c9a24a"/><circle cx="568" cy="144" r="4" fill="#c9a24a"/>
+    ${[430,690].map(x=>`<g><rect x="${x}" y="70" width="20" height="240" fill="#efe2c6"/><rect x="${x-4}" y="120" width="28" height="7" fill="#d4bc92"/>
+      <rect x="${x-4}" y="190" width="28" height="7" fill="#d4bc92"/><rect x="${x+4}" y="78" width="12" height="36" fill="#fff6e3" opacity=".7"/>
+      <path d="M${x-2} 70 L${x+10} 30 L${x+22} 70z" fill="#d4bc92"/><circle cx="${x+10}" cy="26" r="3.5" fill="#c9a24a"/></g>`).join('')}
+  </g>`;
+  // khaima tent + camel on the dune (right)
+  const tent=`<g transform="translate(830,196)"><path d="M0 44 L22 6 L70 0 L118 6 L140 44z" fill="#5a3b26"/><path d="M22 6 L70 0 L118 6" stroke="#e3b26b" stroke-width="2" fill="none"/>
+    ${[0,1,2,3,4,5].map(i=>`<path d="M${14+i*22} 44 L${30+i*16} 8" stroke="#3f2818" stroke-width="2"/>`).join('')}<rect x="58" y="22" width="24" height="22" fill="#ffcf7a" opacity=".55"/></g>`;
+  const camel=`<path transform="translate(740,190) scale(.9)" fill="#2b1d12" d="M8 52 L10 34 Q4 30 6 22 Q14 18 18 24 L22 30 Q30 10 40 12 Q48 2 56 12 Q64 14 66 30 L70 34 L70 52 L66 52 L64 38 L56 40 L54 52 L50 52 L48 40 L30 40 L28 52 L24 52 L22 40 Q16 38 14 34 L12 52z"/>`;
+  // pirogues on the beach (Port de pêche)
+  const cols=[['#d01c1f','#ffd700'],['#00a95c','#ffffff'],['#1d6fe0','#ffd700'],['#ffd700','#d01c1f'],['#00a95c','#d01c1f'],['#e8452c','#1d6fe0']];
+  let boats=''; for(let i=0;i<8;i++){ const x=300+i*84+(i%2)*18, y=346+(i%3)*22, c=cols[i%cols.length], sc=(1+(i%3)*.12).toFixed(2);
+    boats+=`<g transform="translate(${x},${y}) scale(${sc}) rotate(${(i%2?-4:3)})">
+      <path d="M-6 2 Q10 6 40 6 Q70 6 86 0 L80 14 Q40 24 4 14z" fill="${c[0]}" stroke="#2a1a10" stroke-width="1.2"/>
+      <path d="M2 11 Q40 19 80 9" stroke="${c[1]}" stroke-width="3" fill="none"/>
+      <path d="M10 6 Q40 9 74 4" stroke="#2a1a10" stroke-width="1" fill="none" opacity=".6"/>
+      <path d="M-6 2 L-12 -6 M86 0 L92 -8" stroke="${c[0]}" stroke-width="3.5" stroke-linecap="round"/></g>`; }
+  // subtle cyber layer
+  let net=''; for(let i=0;i<7;i++){ const y=40+i*18; net+=`<path d="M${600+i*40} ${y} h${60+r(i)*80} v14 h40" stroke="#33d6ff" stroke-width=".8" fill="none" opacity=".25"/><circle cx="${600+i*40}" cy="${y}" r="2" fill="#33d6ff" opacity=".5"/>`; }
+  return SCENE=`<svg viewBox="0 0 1000 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+   <defs><linearGradient id="nk-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050d24"/><stop offset=".55" stop-color="#16306b"/><stop offset=".85" stop-color="#7a4a5e"/><stop offset="1" stop-color="#e08a52"/></linearGradient>
+    <linearGradient id="nk-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b4f8a"/><stop offset="1" stop-color="#06142e"/></linearGradient>
+    <linearGradient id="nk-sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9935a"/><stop offset="1" stop-color="#6e4a2a"/></linearGradient></defs>
+   <rect width="1000" height="420" fill="url(#nk-sky)"/>${stars}
+   <path d="M180 60 a22 22 0 1 0 22 30 a17 17 0 1 1 -22 -30z" fill="#ffe7a8"/>
+   ${net}
+   <path d="M300 250 Q480 170 680 230 T1000 200 V320 H300z" fill="#8a5a33" opacity=".55"/>
+   <path d="M560 260 Q760 180 1000 236 V330 H560z" fill="#a46c3c" opacity=".8"/>
+   ${tent}${camel}${mosque}${houses}
+   <rect y="310" width="1000" height="110" fill="url(#nk-sand)"/>
+   <path d="M0 300 L0 420 L250 420 Q200 360 150 340 Q80 312 0 300z" fill="url(#nk-sea)"/>
+   <g stroke="#9fd8ff" stroke-width="1.4" opacity=".45" fill="none">${[0,1,2,3].map(i=>`<path d="M${-10+i*12} ${320+i*24} q30 -8 60 0 t60 0"/>`).join('')}</g>
+   ${boats}
+   ${flagSVG(880,96,90)}<rect x="878" y="96" width="3" height="120" fill="#ddd"/>
+  </svg>`;
+}
+
+/* ---------- map: Nouakchott (schématique, ouest = océan) ---------- */
+function cityMap(cur){
+  const dir=lang==='ar'?'rtl':'ltr';
+  const T_ = (x,y,s,cls,anchor='middle') => `<text x="${x}" y="${y}" text-anchor="${anchor}" direction="${dir}" class="${cls}">${s}</text>`;
+  const roads = [
+    ['M130 300 L900 312', tri("Av. Gamal Abdel Nasser","Gamal Abdel Nasser Ave.","شارع جمال عبد الناصر"), 640, 328],
+    ['M420 300 L380 0', tri("Route de Nouadhibou","Nouadhibou road","طريق نواذيبو"), 432, 40],
+    ['M440 306 L900 240', tri("Route de l'Espoir","Route de l'Espoir","طريق الأمل"), 820, 236],
+    ['M400 310 L330 560', tri("Route de Rosso","Rosso road","طريق روصو"), 376, 548]];
+  let grid=''; for(let i=0;i<16;i++) grid+=`<line x1="${150+i*50}" y1="0" x2="${130+i*50}" y2="560" class="mg"/>`;
+  for(let i=0;i<12;i++) grid+=`<line x1="130" y1="${i*50}" x2="900" y2="${i*50+8}" class="mg"/>`;
+  let blocks=''; for(let i=0;i<90;i++){const x=150+(i*137)%740,y=10+(i*89)%540; blocks+=`<rect x="${x}" y="${y}" width="${10+(i%4)*5}" height="${8+(i%3)*5}" class="mb"/>`;}
+  const nd=LEVELS.map((n,i)=>{const done=isDone(i),att=i===cur,col=done?'#22c55e':att?'#ff3b5c':'#5b6f92',st=done?'s_secure':att?'s_attack':'s_locked';
+    return `<g class="node" data-node="${i}" tabindex="0" role="button" aria-label="${esc(L(n.name))} — ${t(st)}" style="opacity:${!done&&!att?.65:1}">
+    ${att?`<circle class="pulse" cx="${n.x}" cy="${n.y}" r="16" fill="none" stroke="#ff3b5c" stroke-width="3"/>`:''}
+    <circle cx="${n.x}" cy="${n.y}" r="22" fill="#061633" stroke="${col}" stroke-width="3" style="filter:drop-shadow(0 0 8px ${col})"/>
+    <text x="${n.x}" y="${n.y+7}" text-anchor="middle" font-size="18" fill="${col}">${done||att?n.ic:'🔒'}</text>
+    <rect x="${n.x+28}" y="${n.y-22}" width="150" height="40" rx="8" fill="rgba(4,14,34,.92)" stroke="${col}"/>
+    <text x="${n.x+103}" y="${n.y-5}" text-anchor="middle" direction="${dir}" fill="#fff" font-size="14" font-weight="700">${i+1}. ${esc(L(n.name))}</text>
+    <text x="${n.x+103}" y="${n.y+11}" text-anchor="middle" direction="${dir}" fill="${col}" font-size="11">${t(st)}</text></g>`;}).join('');
+  const pois=POIS.map(p=>`<g class="poi" data-poi="${p.k}" tabindex="0" role="button" aria-label="${esc(L(p.name))}">
+    <rect x="${p.x-7}" y="${p.y-7}" width="14" height="14" transform="rotate(45 ${p.x} ${p.y})" fill="#e3b26b" stroke="#fff3d6" stroke-width="1.5"/>
+    <text x="${p.x}" y="${p.y+22}" text-anchor="middle" direction="${dir}" class="pl">${esc(L(p.name))}</text></g>`).join('');
+  return `<svg viewBox="0 0 900 560" role="img" aria-label="${t('map_title')}">
+    <defs><linearGradient id="nk-ocean" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#062a55"/><stop offset="1" stop-color="#0c3d73"/></linearGradient></defs>
+    <rect width="900" height="560" fill="#0d1a33"/>
+    <path d="M0 0 H128 Q110 140 124 280 Q138 420 116 560 H0z" fill="url(#nk-ocean)"/>
+    <path d="M128 0 Q110 140 124 280 Q138 420 116 560 H150 Q170 420 156 280 Q142 140 160 0z" fill="#b9874f" opacity=".55"/>
+    <g stroke="#7cc4ff" opacity=".35" fill="none">${[0,1,2,3,4,5,6,7].map(i=>`<path d="M${20+(i%3)*28} ${30+i*68} q12 -6 24 0 t24 0"/>`).join('')}</g>
+    ${T_(60,290,lang==='ar'?'المحيط الأطلسي':lang==='en'?'Atlantic Ocean':'Océan Atlantique','ocean')}
+    ${grid}${blocks}
+    ${roads.map(r=>`<path d="${r[0]}" class="road"/>`).join('')}
+    ${roads.map(r=>T_(r[2],r[3],esc(L(r[1])),'rl')).join('')}
+    ${QUARTERS.map(q=>T_(q[1],q[2],esc(L(q[0])),'qt')).join('')}
+    <path d="M900 545 Q800 520 760 470 Q730 430 690 400" class="pipe"/>
+    ${T_(800,548,esc(L(tri("Aftout Es-Saheli ← fleuve Sénégal","Aftout Es-Saheli ← Senegal River","آفطوط الساحلي ← نهر السنغال"))),'pipel')}
+    <g><circle cx="872" cy="470" r="6" fill="none" stroke="#7cc4ff" stroke-width="2"/>${T_(872,490,esc(L(tri("Idini","Idini","إديني"))),'pl')}</g>
+    <g>${T_(610,34,'✈ '+esc(L(tri("Aéroport Oumtounsy","Oumtounsy Airport","مطار أم التونسي"))),'pl')}</g>
+    ${pois}${nd}
+  </svg>`;
+}
+
+
+/* ================= state ================= */
+let player = store.get('player', null);
+if(!player || typeof player!=='object' || !Array.isArray(player.done) || typeof player.name!=='string') player = null;
+else { player.scores = player.scores||{}; player.total = +player.total||0; }
+let screen = player ? 'home' : 'login';
+let M = null, tick = null, lastFail = null, lastWin = null, briefIdx = 0;
+const SEED = [["CyberHero",1720,5],["SecureMind",1540,5],["AMAN_Guardian",1320,4],["TechDefender",980,3],["SahelShield",640,2],["NktWhiteHat",300,1]];
+const host = () => typeof CFG.hostName==='string' ? CFG.hostName : L(CFG.hostName);
+const nextIdx = () => Math.min(player.done.length, LEVELS.length-1);
+const isDone = i => player.done.includes(LEVELS[i].id);
+const allDone = () => LEVELS.every((l,i)=>isDone(i));
+const citySecurity = () => [50,60,70,85,95,100][player ? Math.min(player.done.length,5) : 0];
+const fragsOwned = () => LEVELS.slice(0,4).map((l,i)=>isDone(i)?l.frag:null);
+function savePlayer(){ store.set('player',player); }
+function go(s){ if(s!=='play') clearInterval(tick); screen=s; render(); try{root.scrollIntoView({block:'start'})}catch(e){} }
+
+/* ================= visuals ================= */
+const flagSVG=(x,y,w)=>`<g transform="translate(${x},${y}) scale(${w/150})"><rect width="150" height="100" fill="#00a95c"/><rect width="150" height="15" fill="#d01c1f"/><rect y="85" width="150" height="15" fill="#d01c1f"/>
+ <path d="M45 40 a30 30 0 0 0 60 0 a32 26 0 0 1 -60 0z" fill="#ffd700"/><polygon points="75,26 78,35 87,35 80,40 83,49 75,44 67,49 70,40 63,35 72,35" fill="#ffd700"/></g>`;
+function ring(p){const r=56,c=2*Math.PI*r,col=p>=85?'#22c55e':p>=65?'#fbbf24':'#ff3b5c';
+  return `<svg class="ring" viewBox="0 0 140 140" role="img" aria-label="${p}%"><circle cx="70" cy="70" r="${r}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="12"/>
+  <circle cx="70" cy="70" r="${r}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c*p/100} ${c}" transform="rotate(-90 70 70)" style="filter:drop-shadow(0 0 6px ${col})"/>
+  <text x="70" y="78" text-anchor="middle" fill="#fff" font-family="Orbitron,Inter,sans-serif" font-size="26">${p}%</text></svg>`;}
+const inventory = () => `<div class="inv"><span class="muted">🔑 ${t('fragments')} :</span><span class="frags" dir="ltr">${fragsOwned().map(f=>`<span class="frag ${f?'got':''}">${f?esc(f):'▢'}</span>`).join('')}</span></div>`;
+const levelBar = cur => `<div class="levels">${LEVELS.map((l,i)=>`<div class="lv ${isDone(i)?'done':i===cur?'cur':i>player.done.length?'lock':''}"><b>${isDone(i)?'✓':i>player.done.length?'🔒':l.ic}</b>${esc(L(l.name))}</div>`).join('')}</div>`;
+const phaseBar = cur => `<div class="steps">${PHASES.map((p,i)=>`<span class="${i<cur?'done':i===cur?'cur':''}">${i<cur?'✓ ':''}${i+1}. ${t('ph_'+p)}</span>`).join('')}</div>`;
+
+/* ================= screens ================= */
+const S={};
+S.login=()=>`<div class="grid2 fade"><div class="hero">${scene()}<div class="over"><h1 class="title-xl" dir="ltr">CYBER CITY:<br>NOUAKCHOTT</h1><p class="lead">${t('tagline')}</p></div></div>
+ <div class="panel" style="align-self:center"><span class="ctx">${esc(t('ctx')+host())}</span><h2 style="font-size:22px;margin-bottom:16px">${t('login')}</h2>
+ <label for="ae-name" class="muted" style="font-size:13px">${t('pseudo')}</label><input id="ae-name" type="text" maxlength="20" placeholder="${t('pseudo_ph')}" style="margin:6px 0 14px" autocomplete="nickname">
+ <button class="btn" style="width:100%" id="ae-login">${t('start')}</button><div style="text-align:center;margin:10px 0" class="muted">— ${t('or')} —</div>
+ <button class="btn ghost" style="width:100%" id="ae-guest">${t('guest')}</button><p class="muted" style="font-size:12px;margin-top:14px">🔒 ${t('login_note')}</p></div></div>`;
+
+S.home=()=>`<div class="fade"><span class="ctx">${esc(t('ctx')+host())}</span>
+ <div class="hero" style="min-height:440px">${scene()}<div class="over"><h1 class="title-xl" dir="ltr">CYBER CITY:<br>NOUAKCHOTT</h1>
+  <p class="lead" style="font-weight:700">${t('tagline')}</p><p style="color:var(--red);font-weight:700;margin:0 0 6px">☠ ${t('op')}</p>
+  <p style="max-width:460px;line-height:1.6;text-shadow:0 1px 4px #000">${t('home_intro')}</p>
+  <button class="btn big" data-go="map" style="margin-top:18px">${t('play')} ▶</button></div></div>
+ <div class="panel" style="margin-top:16px;padding:14px">${levelBar(allDone()?-1:nextIdx())}${inventory()}</div>
+ <div class="hcar" id="ae-hcar">${carousel()}</div>
+ <div class="tiles"><div class="panel tile" data-modal="tuto" role="button" tabindex="0"><span class="ic">🛡️</span><b>${t('t_tuto')}</b><small>${t('t_tuto_s')}</small></div>
+  <div class="panel tile" data-go="map" role="button" tabindex="0"><span class="ic">🎯</span><b>${t('t_mis')}</b><small>${t('t_mis_s')}</small></div>
+  <div class="panel tile" data-go="lb" role="button" tabindex="0"><span class="ic">🏆</span><b>${t('t_lb')}</b><small>${t('t_lb_s')}</small></div>
+  <div class="panel tile" data-modal="rw" role="button" tabindex="0"><span class="ic">🎖️</span><b>${t('t_rw')}</b><small>${t('t_rw_s')}</small></div></div><div id="ae-modal"></div></div>`;
+
+S.map=()=>{
+  const cur = allDone()?-1:nextIdx();
+  return `<div class="fade"><div class="grid2" style="grid-template-columns:2.2fr 1fr">
+   <div class="panel" style="padding:14px"><h2 style="font-size:18px">${t('map_title')}</h2><p class="muted" style="margin:4px 0 12px;font-size:13px">${t('map_sub')}</p>
+    <div class="map nkmap" dir="ltr">${cityMap(cur)}</div>
+    <p class="muted" style="font-size:12px;margin:8px 0 0">◆ ${t('map_note')}</p>
+    <div style="margin-top:12px">${inventory()}</div></div>
+   <div style="display:grid;gap:16px;align-content:start">
+    <div class="panel" style="text-align:center"><h3 style="font-size:15px">${t('city_state')}</h3>${ring(citySecurity())}<p class="muted" style="margin:0">${t('global_sec')}</p></div>
+    <div class="panel"><h3 style="font-size:15px;color:${cur<0?'var(--green)':'var(--red)'};margin-bottom:10px">${t('alerts')}</h3>
+     ${cur<0?`<p class="muted">✅ ${t('alert_ok')}</p>`:`<div class="alert">⚠️ <b>${esc(L(LEVELS[cur].name))}</b> — ${esc(L(LEVELS[cur].attack))}</div>
+      <button class="btn" style="width:100%;margin-top:12px" data-brief="${cur}">${t('details')}</button>`}</div>
+    <div id="ae-toast">${heritageCard('capital')}</div></div></div></div>`;};
+
+S.brief=()=>{const l=LEVELS[briefIdx];
+  const hp = l.hintCost===null?t('hint_none'):l.hintCost===0?t('hint_free'):t('hint_cost',{n:l.hintCost});
+  return `<div class="fade"><div class="crumbs">${t('op')} › ${t('level')} ${briefIdx+1}/5</div>${levelBar(briefIdx)}
+  <div class="panel"><div class="grid2 brief">
+   <div class="hacker">🕵️<span>${l.ic}</span></div>
+   <div><h2 style="font-size:22px;color:var(--cyan)">${esc(L(l.title))}</h2><p class="muted" style="margin:4px 0">${esc(L(l.name))} · ${esc(L(l.attack))}</p><p style="line-height:1.7">${esc(L(l.desc))}</p>
+    <h3 style="font-size:14px;margin:12px 0 8px">${t('obj')} :</h3>${L(l.obj).map((o,i)=>`<div>${i+1}. ${t('ph_'+PHASES[i])} — ${esc(o)}</div>`).join('')}
+    <p class="muted" style="font-size:13px;margin-top:14px">⏱️ ${t('rules',{p:l.pen})}</p>
+    <div class="row" style="margin-top:8px"><button class="btn" id="ae-begin">${t('begin')}</button><button class="btn ghost" data-go="map">${t('back_map')}</button></div></div>
+   <div><div class="reward">⚡ ${t('diff')} <span class="stars push">${'★'.repeat(l.stars)}${'☆'.repeat(5-l.stars)}</span></div>
+    <div class="reward">⏱ ${t('timeL')} <b class="push" dir="ltr">${fmt(l.time)}</b></div>
+    <div class="reward">💡 ${t('hints')} <small class="push">${hp}</small></div>
+    <h3 style="font-size:14px;margin-top:12px">${t('rewards')} :</h3><div class="reward">⭐ <b dir="ltr">${l.base} pts</b> + bonus</div>
+    ${l.frag?`<div class="reward">🔑 ${t('fragment')} <b class="frag got push">?</b></div>`:`<div class="reward">🛡️ ${t('badge')} <b class="push">${t('a3')}</b></div>`}</div>
+  </div></div><div style="margin-top:16px">${heritageCard(LEVEL_HERITAGE[briefIdx])}</div></div>`;};
+
+S.play=()=>{const l=LEVELS[M.lvl], st=l.steps[M.step];
+  return `<div class="fade">${levelBar(M.lvl)}<div class="panel" id="ae-pz">
+   <div class="hud"><div><h2 style="font-size:18px">${esc(L(l.title))}</h2><span class="stepcount">${t('ph_'+st.phase)} · ${M.step+1}/4 · ${esc(L(l.attack))}</span></div>
+    <div class="row"><span class="muted" style="font-size:13px">${t('sec')}</span><div class="bar ${M.sec<=70?'warn':''}" dir="ltr"><i style="width:${M.sec}%"></i></div><b id="ae-sec" dir="ltr">${M.sec}%</b></div>
+    <div class="timer ${M.left<=30?'low':''}" id="ae-timer" dir="ltr">⏱ ${fmt(M.left)}</div></div>
+   ${phaseBar(M.step)}
+   <p class="q">${esc(L(st.q))}</p>${st.html(l)}
+   ${st.type==='text'?`<input id="ae-ans" type="text" dir="ltr" placeholder="${st.ph}" style="margin-top:12px;font-family:ui-monospace,monospace" autocomplete="off" aria-label="${esc(L(st.q))}">`:''}
+   ${st.decode?`<div style="margin-top:12px">${inventory()}</div>`:''}
+   <div class="row" style="margin-top:16px;justify-content:center"><button class="btn" id="ae-validate">${t('validate')} ✓</button>
+    <button class="btn ghost" id="ae-hint">💡 ${t('hint')}${l.hintCost?` <bdi dir="ltr">(-${l.hintCost})</bdi>`:''}</button></div>
+   <div class="feedback" id="ae-fb" role="status"></div></div></div>`;};
+
+S.win=()=>{const w=lastWin,l=LEVELS[w.lvl],fin=w.lvl===4;
+  return `<div class="panel result win fade"><span class="big-ic">${fin?'🏆':'🛡️'}</span><h2>${fin?t('final_t'):t('win_t')}</h2>
+  <p style="font-size:18px">${fin?t('final_s'):esc(L(l.title))}</p>
+  ${l.frag?`<div>${t('got_frag')}<br><span class="gain" dir="ltr">🔑 ${esc(l.frag)}</span></div>`:''}
+  <div class="stats"><div class="stat"><small>⭐ ${t('score')}</small><b dir="ltr">${w.score} pts</b></div><div class="stat"><small>⏱ ${t('time')}</small><b dir="ltr">${fmt(w.used)}</b></div>
+   <div class="stat"><small>${fin?'🏅 '+t('total'):'🛡️ '+t('sec')}</small><b dir="ltr">${fin?player.total+' pts':w.sec+'%'}</b></div></div>
+  ${fin?`<div class="stat" style="max-width:640px;margin:0 auto"><small>🛡️ ${t('badge')}</small><b>${t('a3')}</b></div>`:''}
+  <div class="unlock"><h3>🎴 ${t('unlocked')}</h3>${heritageCard(LEVEL_HERITAGE[w.lvl])}</div>
+  <div class="explain panel" style="padding:16px"><h3 style="font-size:15px;margin-bottom:8px">📘 ${fin?t('all_lessons'):t('lesson')}</h3>
+   <ul>${(fin?LEVELS:[l]).map(x=>`<li><b>${esc(L(x.attack))}</b> — ${esc(L(x.lesson))}</li>`).join('')}</ul></div>
+  <div class="row" style="justify-content:center;margin-top:20px">${fin?`<button class="btn" data-go="lb">${t('see_lb')}</button>`:`<button class="btn" data-brief="${w.lvl+1}">${t('next_lvl')}</button>`}
+   <button class="btn ghost" data-go="map">${t('back_map')}</button></div></div>`;};
+
+S.fail=()=>{const f=lastFail,l=LEVELS[f.lvl];
+  return `<div class="panel result fail fade"><span class="big-ic">❌</span><h2>${t('fail_t')}</h2><p style="font-size:17px">${t('fail_s')}</p><p class="muted">${esc(L(l.title))} — ${t(f.why)}</p>
+  <div class="alert advice">💡 <b>${t('advice')} :</b> ${esc(L(l.advice))}</div>
+  <div class="row" style="justify-content:center"><button class="btn red" id="ae-retry">${t('retry')} ↻</button><button class="btn ghost" id="ae-explain">${t('explain')}</button><button class="btn ghost" data-go="map">${t('back_map')}</button></div>
+  <div id="ae-exp"></div></div>`;};
+
+S.lb=()=>{const rows=SEED.map(r=>({n:r[0],s:r[1],m:r[2]}));rows.push({n:player.name,s:player.total,m:player.done.length,me:true});rows.sort((a,b)=>b.s-a.s);
+  return `<div class="fade grid2" style="grid-template-columns:2fr 1fr"><div class="panel"><h2 style="font-size:20px;color:var(--gold);margin-bottom:12px">🏆 ${t('lb_title')}</h2>
+   <table><thead><tr><th>#</th><th>${t('lb_player')}</th><th>${t('lb_score')}</th><th>${t('lb_mis')}</th></tr></thead><tbody>
+   ${rows.map((r,i)=>`<tr class="${r.me?'me':''}"><td class="rk">${i+1}</td><td><bdi>${esc(r.n)}</bdi>${r.me?` (${t('you')})`:''}</td><td dir="ltr">${r.s}</td><td dir="ltr">${r.m}/5</td></tr>`).join('')}</tbody></table></div>
+   <div class="panel result win" style="display:flex;flex-direction:column;justify-content:center"><span class="big-ic">🏆</span><h3 style="color:var(--gold)">${t('lb_best')}</h3></div></div>`;};
+
+S.profile=()=>{const p=player,lvl=1+p.done.length,ach=[['🎯','a1',p.done.length>0],['🏙️','a2',p.done.length>=3],['🛡️','a3',allDone()]];
+  return `<div class="fade grid2"><div class="panel" style="text-align:center"><div style="font-size:70px">🧑‍💻</div><h2 style="font-size:22px"><bdi>${esc(p.name)}</bdi></h2><p style="color:var(--gold)">🛡️ Cyber Guardian</p>
+   <p>${t('pr_level')} ${lvl}</p><div class="bar" dir="ltr" style="margin:6px auto;max-width:260px"><i style="width:${p.done.length*20}%"></i></div><small class="muted" dir="ltr">${p.done.length} / 5</small>
+   <div style="text-align:start;margin-top:18px;display:grid;gap:8px"><div class="reward">🎯 ${t('pr_done')}<b class="push">${p.done.length}</b></div>
+    <div class="reward">⭐ ${t('pr_total')}<b class="push">${p.total}</b></div><div class="reward">🎖️ ${t('pr_badges')}<b class="push">${ach.filter(a=>a[2]).length}</b></div></div>
+   <div style="margin-top:12px">${inventory()}</div></div>
+   <div class="panel"><h3 style="font-size:16px;margin-bottom:12px">${t('pr_ach')}</h3><div class="tiles" style="grid-template-columns:repeat(3,1fr);margin:0">
+    ${ach.map(a=>`<div class="tile panel ach ${a[2]?'on':''}"><span class="ic">${a[0]}</span><small>${t(a[1])}</small></div>`).join('')}</div>
+    <h3 style="font-size:16px;margin:20px 0 4px">🎴 ${t('album')} <span class="muted" dir="ltr">(${p.done.length}/5)</span></h3><p class="muted" style="font-size:13px;margin:0 0 10px">${t('album_s')}</p>
+    <div class="album">${LEVEL_HERITAGE.map((k,i)=>`<div class="acard ${isDone(i)?'on':''}" ${isDone(i)?`data-album="${k}" role="button" tabindex="0"`:''}><span>${isDone(i)?HERITAGE[k].ic:'🔒'}</span><small>${isDone(i)?esc(L(HERITAGE[k].title)):esc(L(LEVELS[i].name))}</small></div>`).join('')}</div>
+    <div id="ae-albumcard"></div>
+    <div class="row" style="margin-top:20px"><button class="btn ghost" id="ae-logout">${t('logout')}</button><button class="btn ghost" id="ae-reset">${t('reset')}</button></div></div></div>`;};
+
+let hIdx=0;
+function carousel(){ const k=HOME_FACTS[hIdx%HOME_FACTS.length];
+  return `${heritageCard(k, `<span class="hnav push"><button class="btn ghost" data-hnav="-1" aria-label="${t('prev')}">‹</button><span class="muted" dir="ltr">${hIdx%HOME_FACTS.length+1}/${HOME_FACTS.length}</span><button class="btn ghost" data-hnav="1" aria-label="${t('next')}">›</button></span>`)}`; }
+/* ================= engine ================= */
+function startLevel(i){
+  const l=LEVELS[i];
+  M={lvl:i,step:0,sec:100,left:l.time,errors:0,hints:0,sel:null,cipher:FINAL_CIPHER};
+  clearInterval(tick);
+  tick=setInterval(()=>{ if(screen!=='play'||!M){clearInterval(tick);return;}
+    M.left--; const el=document.getElementById('ae-timer');
+    if(el){el.textContent='⏱ '+fmt(M.left);el.classList.toggle('low',M.left<=30);}
+    if(M.left<=0) fail('fail_time'); },1000);
+  go('play');
+}
+function fail(why){ clearInterval(tick); lastFail={why,lvl:M.lvl}; go('fail'); }
+function feedback(cls,msg){ const fb=document.getElementById('ae-fb'); if(fb){fb.className='feedback '+cls; fb.textContent=msg;} }
+const answerVal=()=>{const a=document.getElementById('ae-ans');return a?a.value:null;};
+function restore(v){ const a=document.getElementById('ae-ans'); if(a&&v!=null) a.value=v;
+  if(M&&M.sel) view.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x.dataset.opt===M.sel));
+  const c=document.getElementById('ae-cipher'); if(c&&M) c.textContent=M.cipher; }
+function wrong(){
+  const l=LEVELS[M.lvl]; M.sec-=l.pen; M.left=Math.max(0,M.left-20); M.errors++;
+  if(M.sec<=50) return fail('fail_sec');
+  if(M.left<=0) return fail('fail_time');
+  const keep=answerVal(); render(); restore(keep);
+  feedback('ko','⚠️ '+t('wrong',{p:l.pen})); document.getElementById('ae-pz').classList.add('shake');
+}
+function validate(){
+  const st=LEVELS[M.lvl].steps[M.step]; let ok;
+  if(st.type==='text'){ const v=(answerVal()||'').trim(); if(!v) return feedback('hint',t('empty')); ok=st.check(v); }
+  else { if(!M.sel) return feedback('hint',t('choose')); ok=M.sel===st.answer; }
+  if(!ok) return wrong();
+  M.sel=null; M.step++;
+  if(M.step>=LEVELS[M.lvl].steps.length) return winLevel();
+  render();
+}
+function hint(){
+  const l=LEVELS[M.lvl], st=l.steps[M.step];
+  if(l.hintCost===null || !st.hint) return feedback('ko','🚫 '+t('no_hint'));
+  M.hints++; feedback('hint','💡 '+L(st.hint));
+}
+function winLevel(){
+  clearInterval(tick);
+  const l=LEVELS[M.lvl], used=l.time-M.left;
+  const score=Math.max(0, l.base + M.sec + Math.floor(M.left/l.time*50) - M.hints*(l.hintCost||0));
+  if(!player.done.includes(l.id)){ player.done.push(l.id); player.total+=score; player.scores[l.id]=score; }
+  else if(score>(player.scores[l.id]||0)){ player.total+=score-(player.scores[l.id]||0); player.scores[l.id]=score; }
+  savePlayer(); lastWin={lvl:M.lvl,score,used,sec:M.sec}; go('win');
+}
+function applyTool(k){
+  let c=M.cipher, ok=true;
+  try{
+    if(k==='b64') c=decodeURIComponent(escape(atob(c.trim())));
+    else if(k==='rot13') c=c.replace(/[a-z]/gi,ch=>{const b=ch<='Z'?65:97;return String.fromCharCode((ch.charCodeAt(0)-b+13)%26+b)});
+    else if(k==='rev') c=[...c].reverse().join('');
+    else c=FINAL_CIPHER;
+  }catch(e){ ok=false; }
+  const el=document.getElementById('ae-cipher');
+  if(ok){ M.cipher=c; el.textContent=c; } else el.textContent='⚠ '+t('decode_err')+' — '+M.cipher;
+}
+function openNode(i){
+  i=+i; const cur=allDone()?-1:nextIdx(), toast=document.getElementById('ae-toast');
+  if(i===cur || isDone(i)){ briefIdx=i; return go('brief'); }
+  if(toast) toast.innerHTML=`<div class="panel fade" style="font-size:14px">🔒 <b>${esc(L(LEVELS[i].name))}</b> — ${t('locked')}</div>`;
+}
+function login(name){ player={name,total:0,done:[],scores:{}}; savePlayer(); go('home'); }
+function modal(k){
+  const body=k==='tuto'?`<h3 style="font-size:17px;margin-bottom:10px">🛡️ ${t('tuto_t')}</h3><ol>${t('tuto').map(x=>`<li>${x}</li>`).join('')}</ol>`
+    :`<h3 style="font-size:17px;margin-bottom:10px">🎖️ ${t('rw_t')}</h3><p>${t('rw')}</p>`;
+  document.getElementById('ae-modal').innerHTML=`<div class="panel fade" style="margin-top:18px">${body}<button class="btn ghost" style="margin-top:14px" id="ae-close">${t('close')}</button></div>`;
+}
+
+/* ================= render + events ================= */
+function renderNav(){
+  const nav=document.getElementById('ae-nav');
+  nav.innerHTML=(!player||screen==='play')?'':[['home','🏠 '+t('nav_home')],['map','🗺️ '+t('nav_map')],['lb','🏆 '+t('nav_lb')],['profile','👤 '+t('nav_profile')]]
+    .map(([k,l])=>`<button data-go="${k}" class="${screen===k?'on':''}">${l}</button>`).join('');
+  root.querySelectorAll('.lang button').forEach(b=>{b.classList.toggle('on',b.dataset.lang===lang);b.setAttribute('aria-pressed',b.dataset.lang===lang);});
+  root.setAttribute('lang',lang); root.setAttribute('dir',lang==='ar'?'rtl':'ltr');
+}
+function render(){ if(!player && screen!=='login') screen='login'; renderNav(); view.innerHTML=(S[screen]||S.home)(); }
+
+root.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]'); if(g){ if(player) go(g.dataset.go); return; }
+  const br=e.target.closest('[data-brief]'); if(br){ briefIdx=+br.dataset.brief; go('brief'); return; }
+  const lg=e.target.closest('[data-lang]'); if(lg){ lang=lg.dataset.lang; store.set('lang',lang); const v=answerVal(); render(); if(screen==='play') restore(v); return; }
+  const o=e.target.closest('[data-opt]'); if(o){ M.sel=o.dataset.opt; view.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===o)); return; }
+  const nd=e.target.closest('[data-node]'); if(nd){ openNode(nd.dataset.node); return; }
+  const tl=e.target.closest('[data-tool]'); if(tl){ applyTool(tl.dataset.tool); return; }
+  const md=e.target.closest('[data-modal]'); if(md){ modal(md.dataset.modal); return; }
+  const hn=e.target.closest('[data-hnav]'); if(hn){ hIdx=(hIdx+(+hn.dataset.hnav)+HOME_FACTS.length)%HOME_FACTS.length; document.getElementById('ae-hcar').innerHTML=carousel(); return; }
+  const po=e.target.closest('[data-poi]'); if(po){ const el=document.getElementById('ae-toast'); if(el) el.innerHTML=heritageCard(po.dataset.poi); return; }
+  const al=e.target.closest('[data-album]'); if(al){ document.getElementById('ae-albumcard').innerHTML=heritageCard(al.dataset.album); return; }
+  switch(e.target.closest('button')?.id){
+    case 'ae-login':{const el=document.getElementById('ae-name'),n=el.value.trim();if(!n){el.focus();return;}login(n);break;}
+    case 'ae-guest': login('Guest_'+Math.floor(100+Math.random()*900)); break;
+    case 'ae-begin': startLevel(briefIdx); break;
+    case 'ae-validate': validate(); break;
+    case 'ae-hint': hint(); break;
+    case 'ae-retry': startLevel(lastFail.lvl); break;
+    case 'ae-explain': document.getElementById('ae-exp').innerHTML=`<div class="explain panel" style="padding:16px">📘 ${esc(L(LEVELS[lastFail.lvl].lesson))}</div>`; break;
+    case 'ae-logout': player=null; store.set('player',null); go('login'); break;
+    case 'ae-reset': player.done=[]; player.total=0; player.scores={}; savePlayer(); go('home'); break;
+    case 'ae-close': document.getElementById('ae-modal').innerHTML=''; break;
+  }
+});
+root.addEventListener('keydown',e=>{
+  if(e.key!=='Enter' && e.key!==' ') return;
+  if(e.key==='Enter' && e.target.id==='ae-name'){ document.getElementById('ae-login').click(); return; }
+  if(e.key==='Enter' && e.target.id==='ae-ans'){ validate(); return; }
+  const k=e.target.closest && (e.target.closest('[data-node]')||e.target.closest('.tile[role=button]')||e.target.closest('[data-poi]')||e.target.closest('[data-album]'));
+  if(k){ e.preventDefault(); if(k.dataset.node!=null) openNode(k.dataset.node); else k.dispatchEvent(new MouseEvent('click',{bubbles:true})); }
+});
+
+/* test hook (used by tests/test_e2e.py) */
+window.__AMAN__ = { LEVELS, T, FINAL_CODE, HERITAGE, POIS, state:()=>({screen,player,M,lang}) };
+render();
+})();
+
+</script>
+</body>
+</html>
