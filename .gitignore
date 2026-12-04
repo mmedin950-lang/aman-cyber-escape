@@ -1,0 +1,9 @@
+tests/screenshots/
+tests/results.json
+tests/_host_test.html
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
